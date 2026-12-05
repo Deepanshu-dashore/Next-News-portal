@@ -2,11 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { usePublishedVideos } from '@/src/hooks/useVideos';
 import { Video } from '@/lib/api/video.api';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -117,6 +119,13 @@ const VideoSkeleton = () => (
 
 
 export default function VideosPage() {
+  if (!FEATURE_FLAGS.enableVideos) {
+    notFound();
+  }
+  return <VideosPageContent />;
+}
+
+function VideosPageContent() {
   const { data: videoData, isLoading, error } = usePublishedVideos();
 
   const groupedVideos = videoData?.data ? groupVideosByCategory(videoData.data) : {};

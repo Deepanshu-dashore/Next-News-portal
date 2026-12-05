@@ -3,15 +3,23 @@
 import VideoUploadForm, { VideoUploadFormData } from "@/src/components/dashboard/VideoUploadForm";
 import { useCreateVideo } from "@/src/hooks/useVideos";
 import { CreateVideoData } from "@/src/lib/api/video.api";
-import { useRouter } from "next/navigation";
+import { useRouter, notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import Cookies from "js-cookie";
 import AdminHeader from "@/src/components/dashboard/AdminHeader";
 import { useAuth } from "@/src/contexts/AuthContext";
 import { useState, useEffect } from "react";
 import VideoPreview from "@/src/components/dashboard/VideoPreview";
+import { FEATURE_FLAGS } from "@/src/lib/constants";
 
 export default function VideoUploadPage() {
+  if (!FEATURE_FLAGS.enableVideos) {
+    notFound();
+  }
+  return <VideoUploadPageContent />;
+}
+
+function VideoUploadPageContent() {
   const router = useRouter();
   const createMutation = useCreateVideo();
   const { user: currentUser } = useAuth();

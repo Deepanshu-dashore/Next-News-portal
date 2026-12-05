@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/src/contexts/AuthContext';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 
 interface SubTab {
   name: string;
@@ -187,7 +188,9 @@ export function EditorSidebar() {
   const [expandedItems, setExpandedItems] = useState<string>();
 
   const visibleTabs = sidebarTabs.filter(
-    (tab) => !tab.roles || (user?.role && tab.roles.includes(user.role as any))
+    (tab) =>
+      (FEATURE_FLAGS.enableVideos || tab.href !== '/dashboard/videos') &&
+      (!tab.roles || (user?.role && tab.roles.includes(user.role as any)))
   );
 
   const toggleExpand = (name: string) => {

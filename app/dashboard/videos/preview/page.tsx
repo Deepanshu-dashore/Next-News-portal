@@ -1,10 +1,11 @@
 "use client";
 
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useSearchParams, useRouter, notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { useEffect, useState } from 'react';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 
 // Helper function to format duration
 const formatDuration = (seconds?: number): string => {
@@ -35,6 +36,13 @@ const getYouTubeThumbnail = (videoUrl: string): string => {
 };
 
 export default function VideoPreviewPage() {
+  if (!FEATURE_FLAGS.enableVideos) {
+    notFound();
+  }
+  return <VideoPreviewPageContent />;
+}
+
+function VideoPreviewPageContent() {
   const router = useRouter();
   const [previewData, setPreviewData] = useState<any>(null);
 

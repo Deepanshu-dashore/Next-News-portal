@@ -11,6 +11,7 @@ import { useCategories } from '@/src/hooks/useCategories';
 import { useAuth } from '@/src/contexts/AuthContext';
 import { useCreateArticle, useUpdateArticle, CreateArticleData } from '@/src/hooks/useArticles';
 import SubmitButton from './SubmitButton';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 
 interface ArticleFormData {
   title: string;
@@ -635,47 +636,49 @@ export function ArticleForm({ initialData, isEditing = false, articleId }: Artic
             </div>
 
             {/* Optional Video Clip Upload or URL */}
-            <div className="bg-white rounded-lg shadow p-6 space-y-4">
-              <label className="block text-sm font-bold text-gray-900">
-                Attach Video Report (Optional)
-              </label>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1.5">
-                    Upload Video File (MP4, WEBM, MOV)
-                  </label>
-                  <input
-                    type="file"
-                    accept="video/mp4,video/webm,video/quicktime"
-                    onChange={(e) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        videoFile: e.target.files?.[0] || null,
-                      }))
-                    }
-                    className="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-red-700 hover:file:bg-red-100"
-                  />
-                  {formData.videoFile && (
-                    <p className="text-xs text-green-700 mt-1 font-medium">
-                      Selected: {formData.videoFile.name}
-                    </p>
-                  )}
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1.5">
-                    Or Paste YouTube Embed/Watch URL
-                  </label>
-                  <input
-                    type="text"
-                    name="videoUrl"
-                    value={formData.videoUrl}
-                    onChange={handleInputChange}
-                    placeholder="https://www.youtube.com/embed/..."
-                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 outline-none"
-                  />
+            {FEATURE_FLAGS.enableVideos && (
+              <div className="bg-white rounded-lg shadow p-6 space-y-4">
+                <label className="block text-sm font-bold text-gray-900">
+                  Attach Video Report (Optional)
+                </label>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1.5">
+                      Upload Video File (MP4, WEBM, MOV)
+                    </label>
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm,video/quicktime"
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          videoFile: e.target.files?.[0] || null,
+                        }))
+                      }
+                      className="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-red-700 hover:file:bg-red-100"
+                    />
+                    {formData.videoFile && (
+                      <p className="text-xs text-green-700 mt-1 font-medium">
+                        Selected: {formData.videoFile.name}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1.5">
+                      Or Paste YouTube Embed/Watch URL
+                    </label>
+                    <input
+                      type="text"
+                      name="videoUrl"
+                      value={formData.videoUrl}
+                      onChange={handleInputChange}
+                      placeholder="https://www.youtube.com/embed/..."
+                      className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 outline-none"
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
 

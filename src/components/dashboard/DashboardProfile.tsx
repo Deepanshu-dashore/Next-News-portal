@@ -4,13 +4,14 @@ import { useAuth } from '@/src/contexts/AuthContext';
 import { Icon } from '@iconify/react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 
 export default function DashboardProfile({ stats }: { stats?: any }) {
   const { user } = useAuth();
   
   const userStats = [
     { label: 'Total Articles', value: stats?.totalArticles || 0 },
-    { label: 'Total Videos', value: stats?.totalVideos || 0 },
+    ...(FEATURE_FLAGS.enableVideos ? [{ label: 'Total Videos', value: stats?.totalVideos || 0 }] : []),
     { label: 'Views', value: (stats?.totalViews || 0).toLocaleString() }, // Or keep it simple
   ];
 
@@ -55,7 +56,7 @@ export default function DashboardProfile({ stats }: { stats?: any }) {
         </div>
 
         {/* User Stats */}
-        <div className="mt-6 grid grid-cols-3 divide-x divide-gray-100 border-t border-b border-gray-100 py-4">
+        <div className={`mt-6 grid ${userStats.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} divide-x divide-gray-100 border-t border-b border-gray-100 py-4`}>
           {userStats.map((stat, i) => (
             <div key={i} className="flex flex-col px-1">
               <span className="text-lg font-bold text-gray-900">{stat.value}</span>

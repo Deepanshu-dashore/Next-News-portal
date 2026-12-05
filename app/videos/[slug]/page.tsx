@@ -1,11 +1,12 @@
 "use client";
 
-import { useParams } from 'next/navigation';
+import { useParams, notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { useVideoBySlug, useVideosByCategory } from '@/src/hooks/useVideos';
 import { Video } from '@/src/lib/api/video.api';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 import { useEffect, useState } from 'react';
 
 // Helper function to format duration
@@ -36,6 +37,13 @@ const getYouTubeThumbnail = (videoUrl: string): string => {
 };
 
 export default function VideoDetailPage() {
+  if (!FEATURE_FLAGS.enableVideos) {
+    notFound();
+  }
+  return <VideoDetailPageContent />;
+}
+
+function VideoDetailPageContent() {
   const params = useParams();
   const slug = params?.slug as string;
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
-import { SITE_CONFIG } from '@/src/lib/constants';
+import { SITE_CONFIG, FEATURE_FLAGS } from '@/src/lib/constants';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -53,7 +53,7 @@ export default function AboutPage() {
                   'Category Beats (Politics, Education, Sports, Business, Local News)',
                   'Journalist, Editor & Admin Login',
                   'Content Approval & Publishing Workflow',
-                  'Image & Video News Uploads',
+                  FEATURE_FLAGS.enableVideos ? 'Image & Video News Uploads' : 'Image News Uploads',
                   'Search by Title & Category',
                   'Reader Comments & Likes',
                   'Published & Historical News Archive',

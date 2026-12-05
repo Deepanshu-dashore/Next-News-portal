@@ -8,6 +8,7 @@ import AdminHeader from '@/src/components/dashboard/AdminHeader';
 import { Icon } from '@iconify/react';
 import Link from 'next/link';
 import { Toaster, toast } from 'react-hot-toast';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 
 function SearchResults() {
   const searchParams = useSearchParams();
@@ -95,7 +96,7 @@ function SearchResults() {
             )}
 
             {/* Videos Section */}
-             {results?.videos && results.videos.length > 0 && (
+             {FEATURE_FLAGS.enableVideos && results?.videos && results.videos.length > 0 && (
                 <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
                     <div className="p-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
                         <h3 className="font-bold text-gray-900 flex items-center gap-2">
@@ -152,7 +153,7 @@ function SearchResults() {
             {/* No Results State */}
             {results && 
              results.articles.length === 0 && 
-             results.videos.length === 0 && 
+             (!FEATURE_FLAGS.enableVideos || results.videos.length === 0) && 
              results.categories.length === 0 && (
                 <div className="text-center py-12 bg-white rounded-xl border border-gray-200 border-dashed">
                     <Icon icon="heroicons:face-frown" className="w-12 h-12 mx-auto mb-4 text-gray-400" />
@@ -196,7 +197,7 @@ export default function SearchPage() {
     <Container className="py-8 max-w-[1200px]">
         <AdminHeader 
             title={`Search Results: ${query}`}
-            description="Global search across articles, videos, and categories"
+            description={FEATURE_FLAGS.enableVideos ? "Global search across articles, videos, and categories" : "Global search across articles and categories"}
             back="Dashboard" 
             add={
                <div className="relative flex items-center gap-2">

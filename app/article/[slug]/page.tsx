@@ -9,6 +9,7 @@ import { Sidebar } from '@/components/layout/Sidebar';
 import { EditorPickWidget } from '@/components/widgets/EditorPickWidget';
 import { HighlightCard } from '@/components/news/HighlightCard';
 import { ArticleEngagement } from '@/src/components/news/ArticleEngagement';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
@@ -169,7 +170,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
 
             {/* Optional Attached Video Clip */}
-            {article.videoUrl && (isLocalVideo || isYoutube) && (
+            {FEATURE_FLAGS.enableVideos && article.videoUrl && (isLocalVideo || isYoutube) && (
               <div className="mb-8">
                 <h2 className="text-sm font-black uppercase tracking-wider text-gray-700 mb-3">
                   Related Video Report

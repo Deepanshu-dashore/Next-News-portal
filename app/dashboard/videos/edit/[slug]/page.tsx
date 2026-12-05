@@ -3,15 +3,23 @@
 import VideoUploadForm, { VideoUploadFormData } from "@/src/components/dashboard/VideoUploadForm";
 import { useVideoBySlug, useUpdateVideo } from "@/src/hooks/useVideos";
 import { CreateVideoData } from "@/src/lib/api/video.api";
-import { useRouter, useParams } from "next/navigation";
+import { useRouter, useParams, notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { useEffect, useState } from "react";
 import Cookies from "js-cookie";
 import AdminHeader from "@/src/components/dashboard/AdminHeader";
 import { useAuth } from "@/src/contexts/AuthContext";
 import VideoPreview from "@/src/components/dashboard/VideoPreview";
+import { FEATURE_FLAGS } from "@/src/lib/constants";
 
 export default function VideoEditPage() {
+  if (!FEATURE_FLAGS.enableVideos) {
+    notFound();
+  }
+  return <VideoEditPageContent />;
+}
+
+function VideoEditPageContent() {
   const router = useRouter();
   const params = useParams();
   const slug = params?.slug as string;

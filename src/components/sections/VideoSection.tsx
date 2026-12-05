@@ -4,8 +4,16 @@ import { Container } from '@/components/ui/Container';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePublishedVideos } from '@/src/hooks/useVideos';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 
 export function VideoSection() {
+  if (!FEATURE_FLAGS.enableVideos) {
+    return null;
+  }
+  return <VideoSectionContent />;
+}
+
+function VideoSectionContent() {
   const { data: videosData, isLoading } = usePublishedVideos();
   const videos = videosData?.data?.slice(0, 3) || [];
 

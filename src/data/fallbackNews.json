@@ -1,0 +1,515 @@
+{
+  "categories": [
+    {
+      "_id": "660000000000000000000101",
+      "name": "Local News",
+      "slug": "local-news",
+      "description": "Civic updates, municipal developments, and local events across Khandwa district.",
+      "isActive": true,
+      "createdAt": "2026-11-01T06:00:00.000Z",
+      "updatedAt": "2026-12-01T06:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000000102",
+      "name": "Politics",
+      "slug": "politics",
+      "description": "Governance, district administration, and regional political news.",
+      "isActive": true,
+      "createdAt": "2026-11-01T06:00:00.000Z",
+      "updatedAt": "2026-12-01T06:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000000103",
+      "name": "Education",
+      "slug": "education",
+      "description": "University announcements, exam schedules, and campus news including CVRU Khandwa.",
+      "isActive": true,
+      "createdAt": "2026-11-01T06:00:00.000Z",
+      "updatedAt": "2026-12-01T06:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000000104",
+      "name": "Sports",
+      "slug": "sports",
+      "description": "District tournaments, college athletics, and regional sports updates.",
+      "isActive": true,
+      "createdAt": "2026-11-01T06:00:00.000Z",
+      "updatedAt": "2026-12-01T06:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000000105",
+      "name": "Business",
+      "slug": "business",
+      "description": "Khandwa mandi prices, cotton and soybean markets, and local enterprise.",
+      "isActive": true,
+      "createdAt": "2026-11-01T06:00:00.000Z",
+      "updatedAt": "2026-12-01T06:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000000106",
+      "name": "Entertainment",
+      "slug": "entertainment",
+      "description": "Nimar culture, festivals, art, and community events.",
+      "isActive": true,
+      "createdAt": "2026-11-01T06:00:00.000Z",
+      "updatedAt": "2026-12-01T06:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000000107",
+      "name": "Technology",
+      "slug": "technology",
+      "description": "Digital initiatives, startups, and tech education in Madhya Pradesh.",
+      "isActive": true,
+      "createdAt": "2026-11-01T06:00:00.000Z",
+      "updatedAt": "2026-12-01T06:00:00.000Z"
+    }
+  ],
+  "articles": [
+    {
+      "_id": "660000000000000000001001",
+      "title": "Khandwa Municipal Water Supply Upgrade Enters Final Phase",
+      "slug": "khandwa-municipal-water-supply-upgrade-final-phase",
+      "excerpt": "Civic authorities announce completion milestones for Narmada pipeline expansion serving core Khandwa wards.",
+      "summary": "Khandwa Municipal Corporation confirms improved daily water supply schedules and new distribution lines across major residential colonies.",
+      "content": "<p>Khandwa Municipal Corporation officials inspected the upgraded Narmada water distribution network today, confirming that several residential wards will receive steadier morning pressure starting next week.</p><p>Residents in Anand Nagar, Padawa, and Rameshwar Ward welcomed the infrastructure improvements aimed at long-term summer water security.</p><p>Engineering teams also completed pressure-testing along feeder pipelines connecting the filtration plant to outer wards.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000101",
+        "name": "Local News",
+        "slug": "local-news"
+      },
+      "authorId": {
+        "_id": "660000000000000000000201",
+        "name": "Khandwa Reporter",
+        "email": "journalist@khandwanews.in"
+      },
+      "tags": ["Khandwa", "Civic", "Water Supply"],
+      "status": "published",
+      "isFeatured": true,
+      "isBreaking": true,
+      "isEditorPick": true,
+      "viewCount": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"],
+      "likes": ["u1", "u2", "u3"],
+      "readTimeMinutes": 4,
+      "region": "Khandwa",
+      "publishedAt": "2026-12-05T10:30:00.000Z",
+      "createdAt": "2026-12-05T10:00:00.000Z",
+      "updatedAt": "2026-12-05T10:30:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001002",
+      "title": "Dr. C. V. Raman University Khandwa Hosts MERN Full Stack Tech Showcase",
+      "slug": "cvru-khandwa-hosts-mern-full-stack-tech-showcase",
+      "excerpt": "Students present live digital platforms including Khandwa News Portal during the internship showcase.",
+      "summary": "Computer science and engineering interns at Dr. C. V. Raman University, Khandwa demonstrated real-world MERN full-stack projects built for regional needs.",
+      "content": "<p>Faculty and industry mentors reviewed student-built full-stack applications focused on local governance, tourism, and regional journalism at the Khandwa campus.</p><p>The Khandwa News Portal project drew praise for its role-based editorial approval workflow, fast search, and searchable regional archive.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000103",
+        "name": "Education",
+        "slug": "education"
+      },
+      "authorId": {
+        "_id": "660000000000000000000201",
+        "name": "Khandwa Reporter",
+        "email": "journalist@khandwanews.in"
+      },
+      "tags": ["Education", "CVRU Khandwa", "Technology"],
+      "status": "published",
+      "isFeatured": true,
+      "isBreaking": false,
+      "isEditorPick": true,
+      "viewCount": ["v1", "v2", "v3", "v4", "v5", "v6", "v7"],
+      "likes": ["u1", "u2"],
+      "readTimeMinutes": 5,
+      "region": "Khandwa",
+      "publishedAt": "2026-12-05T08:15:00.000Z",
+      "createdAt": "2026-12-05T08:00:00.000Z",
+      "updatedAt": "2026-12-05T08:15:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001003",
+      "title": "Omkareshwar & Nimar Region Prepare for Festive Pilgrim Footfall",
+      "slug": "omkareshwar-nimar-region-festive-pilgrim-arrangements",
+      "excerpt": "District administration coordinates traffic, ghat safety, and shuttle facilities across Khandwa and Omkareshwar.",
+      "summary": "Special transport, medical camps, and Narmada ghat security arrangements have been put in place across Khandwa and Omkareshwar.",
+      "content": "<p>Ahead of upcoming auspicious bathing days, district officials held a joint review meeting covering railway station shuttles, parking zones, and clean drinking water stations.</p><p>Volunteers and municipal sanitation staff have been deployed along key pilgrim corridors to ensure smooth movement.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1569163139394-de4798aa62b6?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000102",
+        "name": "Politics",
+        "slug": "politics"
+      },
+      "authorId": {
+        "_id": "660000000000000000000202",
+        "name": "Chief Editor",
+        "email": "editor@khandwanews.in"
+      },
+      "tags": ["Omkareshwar", "Nimar", "Administration"],
+      "status": "published",
+      "isFeatured": true,
+      "isBreaking": true,
+      "isEditorPick": false,
+      "viewCount": ["v1", "v2", "v3", "v4", "v5", "v6"],
+      "likes": ["u1"],
+      "readTimeMinutes": 4,
+      "region": "Nimar",
+      "publishedAt": "2026-12-04T16:40:00.000Z",
+      "createdAt": "2026-12-04T16:00:00.000Z",
+      "updatedAt": "2026-12-04T16:40:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001004",
+      "title": "Khandwa Mandi Sees Steady Demand in Cotton and Soybean Arrivals",
+      "slug": "khandwa-mandi-steady-demand-cotton-soybean",
+      "excerpt": "Traders report brisk morning auctions at Krishi Upaj Mandi with farmers arriving from Pandhana and Harsud.",
+      "summary": "Local agricultural markets in Khandwa recorded strong arrivals and competitive rates for quality cotton and soybean lots this week.",
+      "content": "<p>Farmers from Pandhana, Khalwa, and Harsud brought fresh produce to the Khandwa Krishi Upaj Mandi where digital weighing and prompt billing streamlined auctions.</p><p>Market committee officials noted improved moisture testing facilities and covered storage bays.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000105",
+        "name": "Business",
+        "slug": "business"
+      },
+      "authorId": {
+        "_id": "660000000000000000000201",
+        "name": "Khandwa Reporter",
+        "email": "journalist@khandwanews.in"
+      },
+      "tags": ["Khandwa Mandi", "Agriculture", "Business"],
+      "status": "published",
+      "isFeatured": true,
+      "isBreaking": false,
+      "isEditorPick": true,
+      "viewCount": ["v1", "v2", "v3", "v4", "v5"],
+      "likes": ["u1", "u2"],
+      "readTimeMinutes": 4,
+      "region": "Khandwa",
+      "publishedAt": "2026-12-04T12:00:00.000Z",
+      "createdAt": "2026-12-04T11:30:00.000Z",
+      "updatedAt": "2026-12-04T12:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001005",
+      "title": "Inter-District Cricket & Athletics Cup Kicks Off at Khandwa Stadium",
+      "slug": "inter-district-cricket-athletics-cup-khandwa-stadium",
+      "excerpt": "Youth teams from Khandwa, Burhanpur, and Khargone compete in the week-long Nimar sports tournament.",
+      "summary": "Young athletes and college cricket squads gathered in Khandwa for the annual Nimar regional championship.",
+      "content": "<p>Opening matches drew enthusiastic local crowds as student athletes competed across track events and T20 fixtures.</p><p>Coaches praised the newly resurfaced practice pitches and evening floodlight arrangements.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000104",
+        "name": "Sports",
+        "slug": "sports"
+      },
+      "authorId": {
+        "_id": "660000000000000000000201",
+        "name": "Khandwa Reporter",
+        "email": "journalist@khandwanews.in"
+      },
+      "tags": ["Sports", "Khandwa", "Cricket"],
+      "status": "published",
+      "isFeatured": true,
+      "isBreaking": true,
+      "isEditorPick": false,
+      "viewCount": ["v1", "v2", "v3", "v4"],
+      "likes": ["u1"],
+      "readTimeMinutes": 3,
+      "region": "Khandwa",
+      "publishedAt": "2026-12-03T15:20:00.000Z",
+      "createdAt": "2026-12-03T15:00:00.000Z",
+      "updatedAt": "2026-12-03T15:20:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001006",
+      "title": "Hanuwantiya Jal Mahotsav & Nimar Cultural Evenings Draw Regional Tourists",
+      "slug": "hanuwantiya-jal-mahotsav-nimar-cultural-evenings",
+      "excerpt": "Folk artists, handloom stalls, and water sports headline the seasonal tourism festival near Indira Sagar.",
+      "summary": "Families and visitors from across Madhya Pradesh arrived at Hanuwantiya Island for weekend cultural performances and eco-tourism activities.",
+      "content": "<p>Traditional Nimari folk music, craft exhibitions, and sunset boat cruises brought festive energy to Hanuwantiya near Khandwa.</p><p>Local hospitality operators reported strong weekend bookings across tented cottages and nearby homestays.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000106",
+        "name": "Entertainment",
+        "slug": "entertainment"
+      },
+      "authorId": {
+        "_id": "660000000000000000000202",
+        "name": "Chief Editor",
+        "email": "editor@khandwanews.in"
+      },
+      "tags": ["Hanuwantiya", "Culture", "Tourism"],
+      "status": "published",
+      "isFeatured": false,
+      "isBreaking": false,
+      "isEditorPick": true,
+      "viewCount": ["v1", "v2", "v3", "v4", "v5"],
+      "likes": ["u1", "u2", "u3"],
+      "readTimeMinutes": 4,
+      "region": "Nimar",
+      "publishedAt": "2026-12-03T11:00:00.000Z",
+      "createdAt": "2026-12-03T10:30:00.000Z",
+      "updatedAt": "2026-12-03T11:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001007",
+      "title": "District E-Governance Portal Adds Fast Citizen Grievance Tracking",
+      "slug": "district-egovernance-portal-adds-citizen-grievance-tracking",
+      "excerpt": "New online dashboard helps Khandwa and Harsud residents monitor municipal service tickets in real time.",
+      "summary": "A modernized digital service counter and SMS tracking system has launched to reduce turnaround times for local civic requests.",
+      "content": "<p>Citizens can now submit streetlight, sanitation, and certificate verification inquiries online with automated status updates.</p><p>IT coordinators at the district collectorate trained ward-level operators to assist senior citizens with digital filings.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000107",
+        "name": "Technology",
+        "slug": "technology"
+      },
+      "authorId": {
+        "_id": "660000000000000000000201",
+        "name": "Khandwa Reporter",
+        "email": "journalist@khandwanews.in"
+      },
+      "tags": ["Technology", "Digital India", "Khandwa"],
+      "status": "published",
+      "isFeatured": false,
+      "isBreaking": false,
+      "isEditorPick": true,
+      "viewCount": ["v1", "v2", "v3"],
+      "likes": ["u1"],
+      "readTimeMinutes": 3,
+      "region": "Madhya Pradesh",
+      "publishedAt": "2026-12-02T14:45:00.000Z",
+      "createdAt": "2026-12-02T14:20:00.000Z",
+      "updatedAt": "2026-12-02T14:45:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001008",
+      "title": "Khandwa Railway Station Redevelopment Adds Escalators & Solar Canopy",
+      "slug": "khandwa-railway-station-redevelopment-escalators-solar",
+      "excerpt": "Central Railway engineers review passenger concourse upgrades and solar rooftop generation at Khandwa Junction.",
+      "summary": "Upgraded waiting halls, digital coach indicators, and cleaner platform access are transforming travel through Khandwa Junction.",
+      "content": "<p>Commuters traveling between Indore, Bhopal, and Bhusawal are already seeing faster platform transitions thanks to new foot-over-bridge ramps.</p><p>The rooftop solar array is projected to offset daytime station lighting loads.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000101",
+        "name": "Local News",
+        "slug": "local-news"
+      },
+      "authorId": {
+        "_id": "660000000000000000000202",
+        "name": "Chief Editor",
+        "email": "editor@khandwanews.in"
+      },
+      "tags": ["Railway", "Infrastructure", "Khandwa"],
+      "status": "published",
+      "isFeatured": false,
+      "isBreaking": true,
+      "isEditorPick": false,
+      "viewCount": ["v1", "v2", "v3", "v4", "v5"],
+      "likes": ["u1", "u2"],
+      "readTimeMinutes": 4,
+      "region": "Khandwa",
+      "publishedAt": "2026-12-02T09:10:00.000Z",
+      "createdAt": "2026-12-02T09:00:00.000Z",
+      "updatedAt": "2026-12-02T09:10:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001009",
+      "title": "Pandhana & Harsud Rural Health Centers Receive Upgraded Diagnostic Kits",
+      "slug": "pandhana-harsud-rural-health-centers-diagnostic-kits",
+      "excerpt": "District medical officer confirms rapid blood testing and maternal care equipment across block hospitals.",
+      "summary": "Primary health centers in Pandhana, Harsud, and Khalwa blocks now offer expanded same-day diagnostic screening.",
+      "content": "<p>Rural patients no longer need to travel to the district headquarters for routine pathology panels following the latest equipment rollout.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000101",
+        "name": "Local News",
+        "slug": "local-news"
+      },
+      "authorId": {
+        "_id": "660000000000000000000201",
+        "name": "Khandwa Reporter",
+        "email": "journalist@khandwanews.in"
+      },
+      "tags": ["Healthcare", "Pandhana", "Harsud"],
+      "status": "published",
+      "isFeatured": false,
+      "isBreaking": false,
+      "isEditorPick": false,
+      "viewCount": ["v1", "v2"],
+      "likes": ["u1"],
+      "readTimeMinutes": 3,
+      "region": "Nimar",
+      "publishedAt": "2026-12-01T17:30:00.000Z",
+      "createdAt": "2026-12-01T17:00:00.000Z",
+      "updatedAt": "2026-12-01T17:30:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001010",
+      "title": "Madhya Pradesh Renewable Energy Corridor Highlights Punasa Solar Park",
+      "slug": "madhya-pradesh-renewable-energy-corridor-punasa-solar",
+      "excerpt": "State policy briefing spotlights clean power generation and grid balancing across Nimar.",
+      "summary": "Energy planners discussed battery storage pilots and rural feeder solarization around Khandwa and Punasa.",
+      "content": "<p>Clean energy projects in the Nimar belt continue to attract clean-tech investment and engineering apprenticeships for local polytechnic graduates.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000102",
+        "name": "Politics",
+        "slug": "politics"
+      },
+      "authorId": {
+        "_id": "660000000000000000000202",
+        "name": "Chief Editor",
+        "email": "editor@khandwanews.in"
+      },
+      "tags": ["Solar", "Punasa", "Policy"],
+      "status": "published",
+      "isFeatured": false,
+      "isBreaking": false,
+      "isEditorPick": false,
+      "viewCount": ["v1", "v2", "v3"],
+      "likes": [],
+      "readTimeMinutes": 4,
+      "region": "Madhya Pradesh",
+      "publishedAt": "2026-11-30T14:00:00.000Z",
+      "createdAt": "2026-11-30T13:30:00.000Z",
+      "updatedAt": "2026-11-30T14:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001011",
+      "title": "Khandwa College Placement Drive Connects 180 Graduates with IT & Finance Firms",
+      "slug": "khandwa-college-placement-drive-graduates-it-finance",
+      "excerpt": "Regional campus recruitment fair sees participation from Indore, Bhopal, and Pune employers.",
+      "summary": "Final-year B.Tech, BCA, and MBA students participated in technical interviews and aptitude rounds in Khandwa.",
+      "content": "<p>Training and placement cells coordinated mock interviews and resume workshops ahead of the two-day hiring drive.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000103",
+        "name": "Education",
+        "slug": "education"
+      },
+      "authorId": {
+        "_id": "660000000000000000000201",
+        "name": "Khandwa Reporter",
+        "email": "journalist@khandwanews.in"
+      },
+      "tags": ["Placements", "Students", "Khandwa"],
+      "status": "published",
+      "isFeatured": false,
+      "isBreaking": false,
+      "isEditorPick": false,
+      "viewCount": ["v1", "v2"],
+      "likes": ["u1"],
+      "readTimeMinutes": 3,
+      "region": "Khandwa",
+      "publishedAt": "2026-11-29T10:00:00.000Z",
+      "createdAt": "2026-11-29T09:30:00.000Z",
+      "updatedAt": "2026-11-29T10:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001012",
+      "title": "Nimar Small Business Expo Promotes Handloom & Agro-Processing Startups",
+      "slug": "nimar-small-business-expo-handloom-agro-startups",
+      "excerpt": "Local entrepreneurs showcase organic spice packaging, cotton textiles, and cold-storage logistics.",
+      "summary": "Over 60 micro-enterprises from Khandwa and Khargone networked with retail distributors and bank credit desks.",
+      "content": "<p>Exhibitors highlighted value-added agricultural goods and regional weaves backed by district MSME facilitation counters.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000105",
+        "name": "Business",
+        "slug": "business"
+      },
+      "authorId": {
+        "_id": "660000000000000000000202",
+        "name": "Chief Editor",
+        "email": "editor@khandwanews.in"
+      },
+      "tags": ["MSME", "Business", "Nimar"],
+      "status": "published",
+      "isFeatured": false,
+      "isBreaking": false,
+      "isEditorPick": false,
+      "viewCount": ["v1", "v2"],
+      "likes": [],
+      "readTimeMinutes": 4,
+      "region": "Nimar",
+      "publishedAt": "2026-11-28T13:15:00.000Z",
+      "createdAt": "2026-11-28T13:00:00.000Z",
+      "updatedAt": "2026-11-28T13:15:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001013",
+      "title": "Khandwa Women's Kabaddi Squad Advances to State Semi-Finals",
+      "slug": "khandwa-womens-kabaddi-squad-state-semifinals",
+      "excerpt": "Strong defensive display seals quarter-final victory at the Madhya Pradesh inter-division meet.",
+      "summary": "The Khandwa district women's kabaddi team earned widespread praise after defeating strong regional contenders.",
+      "content": "<p>Team captain and coaching staff credited months of dawn conditioning sessions at the district sports complex.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000104",
+        "name": "Sports",
+        "slug": "sports"
+      },
+      "authorId": {
+        "_id": "660000000000000000000201",
+        "name": "Khandwa Reporter",
+        "email": "journalist@khandwanews.in"
+      },
+      "tags": ["Kabaddi", "Women Sports", "Khandwa"],
+      "status": "published",
+      "isFeatured": false,
+      "isBreaking": false,
+      "isEditorPick": false,
+      "viewCount": ["v1", "v2", "v3"],
+      "likes": ["u1", "u2"],
+      "readTimeMinutes": 3,
+      "region": "Khandwa",
+      "publishedAt": "2026-11-27T18:00:00.000Z",
+      "createdAt": "2026-11-27T17:45:00.000Z",
+      "updatedAt": "2026-11-27T18:00:00.000Z"
+    },
+    {
+      "_id": "660000000000000000001014",
+      "title": "Archive Edition: Khandwa Heritage Clock Tower Restoration Completed",
+      "slug": "archive-khandwa-heritage-clock-tower-restoration",
+      "excerpt": "Historical archive report documenting civic heritage preservation in central Khandwa.",
+      "summary": "Archived coverage of facade restoration and LED architectural illumination at Khandwa's historic landmark.",
+      "content": "<p>Preservation specialists restored masonry details and restored the timepiece mechanism at the iconic Ghantaghar intersection.</p>",
+      "heroImageUrl": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80",
+      "categoryId": {
+        "_id": "660000000000000000000101",
+        "name": "Local News",
+        "slug": "local-news"
+      },
+      "authorId": {
+        "_id": "660000000000000000000202",
+        "name": "Chief Editor",
+        "email": "editor@khandwanews.in"
+      },
+      "tags": ["Archive", "Heritage", "Khandwa"],
+      "status": "archived",
+      "isFeatured": false,
+      "isBreaking": false,
+      "isEditorPick": false,
+      "viewCount": ["v1"],
+      "likes": [],
+      "readTimeMinutes": 3,
+      "region": "Khandwa",
+      "publishedAt": "2026-10-15T10:00:00.000Z",
+      "createdAt": "2026-10-15T09:30:00.000Z",
+      "updatedAt": "2026-10-15T10:00:00.000Z"
+    }
+  ],
+  "comments": {
+    "660000000000000000001001": [
+      {
+        "_id": "660000000000000000009001",
+        "articleId": "660000000000000000001001",
+        "authorName": "Ramesh Verma",
+        "content": "Great local update for Khandwa residents. Improved water pressure in Padawa area is much needed.",
+        "status": "approved",
+        "createdAt": "2026-12-05T11:00:00.000Z"
+      }
+    ]
+  }
+}

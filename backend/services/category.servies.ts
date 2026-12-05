@@ -1,27 +1,48 @@
 import connectDB from "../db/connect";
 import { Category } from "../models/catergory.model";
+import { FallbackNewsStore, withNewsFallback } from "../lib/fallbackNews";
 
 export class CategoryService {
 
     // Category service methods
     static async getAllCategories() {
-        await connectDB();
-        return await Category.find({});
+        return withNewsFallback(
+            async () => {
+                await connectDB();
+                return await Category.find({});
+            },
+            () => FallbackNewsStore.getAllCategories()
+        );
     }
 
     static async getActiveCategories() {
-        await connectDB();
-        return await Category.find({ isActive: true });
+        return withNewsFallback(
+            async () => {
+                await connectDB();
+                return await Category.find({ isActive: true });
+            },
+            () => FallbackNewsStore.getActiveCategories()
+        );
     }
 
     static async getCategoryById(id: string) {
-        await connectDB();
-        return await Category.findById(id);
+        return withNewsFallback(
+            async () => {
+                await connectDB();
+                return await Category.findById(id);
+            },
+            () => FallbackNewsStore.getCategoryById(id)
+        );
     }
 
     static async getCategoryBySlug(slug: string) {
-        await connectDB();
-        return await Category.findOne({ slug });
+        return withNewsFallback(
+            async () => {
+                await connectDB();
+                return await Category.findOne({ slug });
+            },
+            () => FallbackNewsStore.getCategoryBySlug(slug)
+        );
     }
 
     static async createCategory(data: any) {

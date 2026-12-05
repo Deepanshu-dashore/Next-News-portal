@@ -2,6 +2,7 @@
 
 import { UserProfile } from '@/src/hooks/useUserProfile';
 import { Icon } from '@iconify/react';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 
 interface UserProfileViewProps {
   profile: UserProfile;
@@ -104,16 +105,20 @@ function UserProfileView({ profile, onEdit }: UserProfileViewProps) {
                 value={profile.totalDraftArticles || 0}
                 icon="ic:twotone-pending-actions"
               />
-              <StatItem 
-                label="Videos" 
-                value={profile.totalVideos || 0}
-                icon="si:video-duotone"
-              />
-               <StatItem 
-                label="Draft Videos" 
-                value={profile.totalDraftVideos || 0}
-                icon="solar:video-frame-2-bold-duotone"
-              />
+              {FEATURE_FLAGS.enableVideos && (
+                <>
+                  <StatItem 
+                    label="Videos" 
+                    value={profile.totalVideos || 0}
+                    icon="si:video-duotone"
+                  />
+                  <StatItem 
+                    label="Draft Videos" 
+                    value={profile.totalDraftVideos || 0}
+                    icon="solar:video-frame-2-bold-duotone"
+                  />
+                </>
+              )}
               <StatItem 
                 label="Joined Date" 
                 value={profile.createdAt ? new Date(profile.createdAt).getFullYear() : '2024'}

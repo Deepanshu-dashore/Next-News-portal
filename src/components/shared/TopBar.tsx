@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { useAuth } from "@/src/contexts/AuthContext";
+import { FEATURE_FLAGS } from "@/src/lib/constants";
 import { useEffect, useState } from "react";
 
 export function TopBar() {
@@ -74,9 +75,11 @@ export function TopBar() {
               <Link href="/archive" className="hover:text-red-400 transition-colors">
                 News Archive
               </Link>
-              <Link href="/videos" className="hover:text-red-400 transition-colors">
-                Video Bulletins
-              </Link>
+              {FEATURE_FLAGS.enableVideos && (
+                <Link href="/videos" className="hover:text-red-400 transition-colors">
+                  Video Bulletins
+                </Link>
+              )}
               <Link href="/contact" className="hover:text-red-400 transition-colors">
                 Contact Desk
               </Link>

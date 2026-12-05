@@ -4,18 +4,24 @@ import connectDB from '@/backend/db/connect';
 import { Comment } from '@/backend/models/comment.model';
 import { Artical } from '@/backend/models/articals.model';
 import { authMiddleware } from '@/backend/middleware/auth.middleware';
+import { FallbackNewsStore, withNewsFallback } from '@/backend/lib/fallbackNews';
 
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    await connectDB();
     const { id } = await params;
 
-    const comments = await Comment.find({ articleId: id, status: 'approved' })
-      .sort({ createdAt: -1 })
-      .lean();
+    const comments = await withNewsFallback(
+      async () => {
+        await connectDB();
+        return await Comment.find({ articleId: id, status: 'approved' })
+          .sort({ createdAt: -1 })
+          .lean();
+      },
+      () => FallbackNewsStore.getCommentsForArticle(id)
+    );
 
     return NextResponse.json({
       success: true,

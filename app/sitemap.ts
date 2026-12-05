@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
@@ -7,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/archive',
     '/categories',
     '/search',
-    '/videos',
+    ...(FEATURE_FLAGS.enableVideos ? ['/videos'] : []),
     '/region/khandwa',
     '/region/nimar',
     '/category/local-news',

@@ -1,5 +1,11 @@
 // Design System Constants for Khandwa News Portal
 
+export const FEATURE_FLAGS: {
+  enableVideos: boolean;
+} = {
+  enableVideos: false,
+};
+
 export const SITE_CONFIG = {
   name: 'Khandwa News Portal',
   shortName: 'KNP',

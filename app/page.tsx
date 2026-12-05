@@ -8,6 +8,7 @@ import { Sidebar } from '@/components/layout/Sidebar';
 import { EditorPickWidget } from '@/components/widgets/EditorPickWidget';
 import { NewsletterWidget } from '@/components/widgets/NewsletterWidget';
 import { HighlightCard } from '@/components/news/HighlightCard';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 import {
   getFeaturedArticles,
   getTrendingArticles,
@@ -128,7 +129,7 @@ export default async function Home() {
       </Container>
 
       {/* Video Network - Full Width Section */}
-      <VideoSection />
+      {FEATURE_FLAGS.enableVideos && <VideoSection />}
 
       {/* Content after Video - Structured for Full Width categories */}
       {remainingCategories.length > 0 && (

@@ -8,6 +8,7 @@ import { TopBar } from './TopBar';
 import { useTopCategories } from '@/src/hooks/useCategories';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/src/contexts/AuthContext';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -51,49 +52,47 @@ export default function Header() {
       <TopBar />
 
       {/* Main Header / Masthead Section */}
-      <div className="bg-white border-b border-gray-200 py-5 md:py-6">
+      <div className="bg-white border-b border-gray-200 py-4 md:py-5">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-4">
-            <div className="hidden md:flex flex-col gap-1">
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 md:gap-6">
+            <div className="hidden md:flex flex-col gap-1 min-w-0">
               <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-(--accent-primary)">
-                <span className="flex h-2 w-2 rounded-full bg-(--accent-primary) animate-pulse" />
+                <span className="flex h-2 w-2 rounded-full bg-(--accent-primary) animate-pulse shrink-0" />
                 Live Local Desk
               </div>
-              <p className="text-[11px] font-bold text-(--text-muted)">
+              <p className="text-[11px] font-bold text-(--text-muted) truncate">
                 Khandwa, Omkareshwar, Pandhana, Harsud &amp; Nimar
               </p>
             </div>
 
             <div className="flex justify-center">
-              <Link href="/" className="group flex flex-col items-center text-center">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-(--accent-primary) text-white font-black text-lg tracking-tighter shadow-sm group-hover:bg-gray-900 transition-colors">
-                    KN
+              <Link href="/" className="group flex items-center gap-3 text-left">
+                <span className="inline-flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl bg-(--accent-primary) text-white font-black text-lg md:text-xl tracking-tighter shadow-md ring-2 ring-red-100 group-hover:bg-gray-900 group-hover:ring-gray-200 transition-all">
+                  KN
+                </span>
+                <div className="flex flex-col leading-none">
+                  <span className="font-black text-xl sm:text-2xl lg:text-3xl tracking-tight uppercase text-gray-900 whitespace-nowrap">
+                    Khandwa <span className="text-(--accent-primary)">News</span> Portal
                   </span>
-                  <div className="flex flex-col text-left leading-none">
-                    <span className="font-black text-2xl md:text-3xl tracking-tighter uppercase text-gray-900">
-                      Khandwa <span className="text-(--accent-primary)">News</span> Portal
-                    </span>
-                    <span className="text-[10px] font-bold text-gray-500 tracking-[0.22em] uppercase mt-1">
-                      Local &amp; Regional Digital Edition
-                    </span>
-                  </div>
+                  <span className="text-[10px] font-bold text-gray-500 tracking-[0.22em] uppercase mt-1.5 whitespace-nowrap">
+                    Local &amp; Regional Digital Edition
+                  </span>
                 </div>
               </Link>
             </div>
 
-            <div className="flex justify-center md:justify-end gap-2.5">
+            <div className="flex justify-center md:justify-end items-center gap-2.5 shrink-0">
               {pathname === '/' && (
                 <button
                   onClick={scrollToNewsletter}
-                  className="px-5 py-2 bg-(--accent-primary) text-white font-bold rounded-lg hover:bg-red-700 transition-colors text-xs uppercase tracking-widest cursor-pointer"
+                  className="px-4 py-2 bg-(--accent-primary) text-white font-bold rounded-lg hover:bg-red-700 transition-colors text-xs uppercase tracking-widest cursor-pointer whitespace-nowrap"
                 >
                   Subscribe
                 </button>
               )}
               <Link
                 href={user ? (['admin', 'editor', 'author'].includes(user.role) ? '/dashboard' : '/archive') : '/author-login'}
-                className="px-4 py-2 border border-gray-300 text-gray-800 font-bold rounded-lg hover:border-(--accent-primary) hover:text-(--accent-primary) transition-colors text-xs uppercase tracking-wider"
+                className="px-4 py-2 border border-gray-300 text-gray-800 font-bold rounded-lg hover:border-(--accent-primary) hover:text-(--accent-primary) transition-colors text-xs uppercase tracking-wider whitespace-nowrap"
               >
                 {user ? (['admin', 'editor', 'author'].includes(user.role) ? 'CMS Panel' : 'Archive') : 'Portal Login'}
               </Link>
@@ -157,12 +156,14 @@ export default function Header() {
                     {category.name}
                   </Link>
                 ))}
-              <Link
-                href="/videos"
-                className="px-3 py-1 text-xs font-black uppercase tracking-widest text-gray-600 hover:text-(--accent-primary) transition-colors whitespace-nowrap"
-              >
-                Videos
-              </Link>
+              {FEATURE_FLAGS.enableVideos && (
+                <Link
+                  href="/videos"
+                  className="px-3 py-1 text-xs font-black uppercase tracking-widest text-gray-600 hover:text-(--accent-primary) transition-colors whitespace-nowrap"
+                >
+                  Videos
+                </Link>
+              )}
               <Link
                 href="/archive"
                 className="px-3 py-1 text-xs font-black uppercase tracking-widest text-gray-600 hover:text-(--accent-primary) transition-colors whitespace-nowrap"

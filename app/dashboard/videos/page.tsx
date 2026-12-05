@@ -9,9 +9,17 @@ import { useVideos, useDeleteVideo } from '@/src/hooks/useVideos';
 import { Video } from '@/src/lib/api/video.api';
 import AdminHeader from '@/src/components/dashboard/AdminHeader';
 import { DeleteConfirmationModal } from '@/src/components/dashboard/DeleteConfirmationModal';
-import { useRouter } from 'next/navigation';
+import { useRouter, notFound } from 'next/navigation';
+import { FEATURE_FLAGS } from '@/src/lib/constants';
 
 export default function VideosManagementPage() {
+  if (!FEATURE_FLAGS.enableVideos) {
+    notFound();
+  }
+  return <VideosManagementPageContent />;
+}
+
+function VideosManagementPageContent() {
   const [deleteConfirm, setDeleteConfirm] = useState<Video | null>(null);
   const router = useRouter();
 
