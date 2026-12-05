@@ -41,7 +41,7 @@ export default function VideoForm({ video, onSubmit, onCancel, isLoading }: Vide
       setFormData({
         title: video.title,
         description: video.description,
-        videoUrl: video.videoUrl,
+        videoUrl: video.videoUrl || '',
         CategoryId: video.CategoryId || '',
         tags: video.tags || [],
         durationSeconds: video.durationSeconds,
