@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     remotePatterns:[
       {
         protocol: 'https',
-        hostname: 'newsweb.com',
+        hostname: 'khandwanews.in',
         port: '',
         pathname: '/**',
       },

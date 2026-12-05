@@ -18,8 +18,11 @@ import {
   getTopHighlights,
 } from '@/src/lib/api/article.api';
 
+export const dynamic = 'force-dynamic';
+
 export default async function Home() {
   // Fetch data from API
+  const featuredRaw = await getFeaturedArticles(5).catch(() => []);
   const trendingArticlesRaw = await getTrendingArticles(20).catch(() => []); 
   const latestArticlesRaw = await getLatestArticles(20).catch(() => []);
   const editorPicksRaw = await getEditorPickArticles(10).catch(() => []);
@@ -28,8 +31,11 @@ export default async function Home() {
   // Deduplication Logic
   const shownIds = new Set<string>();
 
-  // 1. Top Highlights (Hero Slider)
-  const topHighlights = topHighlightsRaw.slice(0, 5); 
+  // 1. Featured News (Hero Slider) - prioritize explicitly featured articles, then top highlights
+  const heroPool = [...featuredRaw, ...topHighlightsRaw].filter((a: any, idx: number, arr: any[]) =>
+    arr.findIndex((item) => item.id === a.id) === idx
+  );
+  const topHighlights = heroPool.slice(0, 5);
   topHighlights.forEach((a: any) => shownIds.add(a.id));
 
   // 2. Highlights (Sidebar)

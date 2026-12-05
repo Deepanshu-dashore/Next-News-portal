@@ -42,12 +42,12 @@ export default function VideoUploadPage() {
         title: data.title,
         description: data.description,
         videoUrl: data.videoUrl,
+        videoFile: data.videoFile,
         CategoryId: data.CategoryId,
         tags: data.tags,
         durationSeconds: data.durationSeconds,
         status: data.status,
         uploadedBy: userId || '',
-        // Slug is auto-generated on the backend, no need to send it
       };
       
       await createMutation.mutateAsync(submitData);

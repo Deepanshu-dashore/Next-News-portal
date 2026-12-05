@@ -9,12 +9,20 @@ export class ArticalService {
         return await Artical.create(data);
     }
 
-    static async getAllArticals() {
+    static async getAllArticals(filters: { status?: string; authorId?: string } = {}) {
         await connectDB();
-        return await Artical.find()
+        const query: any = {};
+        if (filters.status && filters.status !== 'all') {
+            query.status = filters.status;
+        }
+        if (filters.authorId) {
+            query.authorId = filters.authorId;
+        }
+        return await Artical.find(query)
             .populate('categoryId', 'name slug')
-            .populate('authorId', 'name email')
-            .sort({ publishedAt: -1 });
+            .populate('authorId', 'name email role')
+            .populate('approvedBy', 'name role')
+            .sort({ createdAt: -1 });
     }
 
     static async getArticalById(id: string) {
@@ -270,20 +278,139 @@ export class ArticalService {
         return picks;
     }
 
-    static async searchArticals(query: string) {
+    static async searchArticals(query?: string, categoryFilter?: string, regionFilter?: string) {
         await connectDB();
-        return await Artical.find({
-            $or: [
-                { title: { $regex: query, $options: 'i' } },
-                { content: { $regex: query, $options: 'i' } },
-                { summary: { $regex: query, $options: 'i' } },
-                { excerpt: { $regex: query, $options: 'i' } },
-            ],
-            $and: [{ status: 'published' }]
-        })
+        const conditions: any[] = [{ status: 'published' }];
+
+        if (query && query.trim()) {
+            const trimmed = query.trim();
+            conditions.push({
+                $or: [
+                    { title: { $regex: trimmed, $options: 'i' } },
+                    { summary: { $regex: trimmed, $options: 'i' } },
+                    { excerpt: { $regex: trimmed, $options: 'i' } },
+                    { tags: { $regex: trimmed, $options: 'i' } },
+                ],
+            });
+        }
+
+        if (categoryFilter && categoryFilter !== 'all') {
+            const Category = (await import('../models/catergory.model')).Category;
+            const isObjectId = /^[0-9a-fA-F]{24}$/.test(categoryFilter);
+            if (isObjectId) {
+                conditions.push({ categoryId: categoryFilter });
+            } else {
+                const cat = await Category.findOne({
+                    $or: [
+                        { slug: categoryFilter.toLowerCase() },
+                        { name: new RegExp(`^${categoryFilter}$`, 'i') },
+                    ],
+                });
+                if (!cat) {
+                    return [];
+                }
+                conditions.push({ categoryId: cat._id });
+            }
+        }
+
+        if (regionFilter && regionFilter !== 'all') {
+            conditions.push({ region: new RegExp(`^${regionFilter}$`, 'i') });
+        }
+
+        return await Artical.find({ $and: conditions })
             .populate('categoryId', 'name slug')
             .populate('authorId', 'name email')
-            .sort({ publishedAt: -1});
+            .sort({ publishedAt: -1, createdAt: -1 });
+    }
+
+    static async getArchiveArticles(options: {
+        year?: string;
+        month?: string;
+        category?: string;
+        q?: string;
+        status?: string;
+        page?: number;
+        limit?: number;
+    }) {
+        await connectDB();
+        const conditions: any[] = [];
+
+        if (options.status === 'archived') {
+            conditions.push({ status: 'archived' });
+        } else if (options.status === 'published') {
+            conditions.push({ status: 'published' });
+        } else {
+            conditions.push({ status: { $in: ['published', 'archived'] } });
+        }
+
+        if (options.q && options.q.trim()) {
+            const trimmed = options.q.trim();
+            conditions.push({
+                $or: [
+                    { title: { $regex: trimmed, $options: 'i' } },
+                    { summary: { $regex: trimmed, $options: 'i' } },
+                    { tags: { $regex: trimmed, $options: 'i' } },
+                ],
+            });
+        }
+
+        if (options.category && options.category !== 'all') {
+            const Category = (await import('../models/catergory.model')).Category;
+            const isObjectId = /^[0-9a-fA-F]{24}$/.test(options.category);
+            if (isObjectId) {
+                conditions.push({ categoryId: options.category });
+            } else {
+                const cat = await Category.findOne({ slug: options.category.toLowerCase() });
+                if (!cat) {
+                    return { articles: [], total: 0, page: 1, totalPages: 1, years: [] };
+                }
+                conditions.push({ categoryId: cat._id });
+            }
+        }
+
+        if (options.year && options.year !== 'all') {
+            const y = parseInt(options.year, 10);
+            if (!isNaN(y)) {
+                const m = options.month && options.month !== 'all' ? parseInt(options.month, 10) : null;
+                const startDate = m && !isNaN(m) ? new Date(y, m - 1, 1) : new Date(y, 0, 1);
+                const endDate = m && !isNaN(m) ? new Date(y, m, 1) : new Date(y + 1, 0, 1);
+                conditions.push({
+                    $or: [
+                        { publishedAt: { $gte: startDate, $lt: endDate } },
+                        { publishedAt: { $exists: false }, createdAt: { $gte: startDate, $lt: endDate } },
+                    ],
+                });
+            }
+        }
+
+        const filter = conditions.length > 0 ? { $and: conditions } : {};
+        const page = Math.max(1, options.page || 1);
+        const limit = Math.min(50, Math.max(1, options.limit || 12));
+        const skip = (page - 1) * limit;
+
+        const [articles, total, yearDocs] = await Promise.all([
+            Artical.find(filter)
+                .populate('categoryId', 'name slug')
+                .populate('authorId', 'name email')
+                .sort({ publishedAt: -1, createdAt: -1 })
+                .skip(skip)
+                .limit(limit),
+            Artical.countDocuments(filter),
+            Artical.aggregate([
+                { $match: { status: { $in: ['published', 'archived'] } } },
+                { $project: { year: { $year: { $ifNull: ['$publishedAt', '$createdAt'] } } } },
+                { $group: { _id: '$year' } },
+                { $sort: { _id: -1 } },
+            ]),
+        ]);
+
+        return {
+            articles,
+            total,
+            page,
+            totalPages: Math.max(1, Math.ceil(total / limit)),
+            years: yearDocs.map((d: any) => d._id).filter(Boolean),
+        };
     }
 
 }

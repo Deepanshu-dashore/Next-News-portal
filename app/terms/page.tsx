@@ -4,8 +4,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms and Conditions - NewsWeb',
-  description: 'Read the terms and conditions governing your use of NewsWeb platform.',
+  title: 'Terms and Conditions - Khandwa News Portal',
+  description: 'Read the terms and conditions governing your use of the Khandwa News Portal platform.',
 };
 
 export default function TermsAndConditionsPage() {
@@ -38,7 +38,7 @@ export default function TermsAndConditionsPage() {
               Terms &amp; Conditions
             </h1>
             <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-              Please read these terms carefully before using NewsWeb. By accessing our platform, you agree to be bound by these terms.
+              Please read these terms carefully before using Khandwa News Portal. By accessing our platform, you agree to be bound by these terms.
             </p>
             <div className="flex items-center justify-center gap-6 text-sm text-gray-400">
               <div className="flex items-center gap-2">
@@ -66,7 +66,7 @@ export default function TermsAndConditionsPage() {
               <div>
                 <h2 className="text-3xl font-black text-gray-900 mb-4 uppercase tracking-tight">Acceptance of Terms</h2>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  By accessing and using NewsWeb (the "Service"), you accept and agree to be bound by the terms and provisions of this agreement. If you do not agree to these Terms and Conditions, please do not use the Service.
+                  By accessing and using Khandwa News Portal (the "Service"), you accept and agree to be bound by the terms and provisions of this agreement. If you do not agree to these Terms and Conditions, please do not use the Service.
                 </p>
                 <p className="text-gray-700 leading-relaxed">
                   We reserve the right to update, change, or replace any part of these Terms and Conditions by posting updates and changes to our website. Your continued use of or access to the website following the posting of any changes constitutes acceptance of those changes.
@@ -135,7 +135,7 @@ export default function TermsAndConditionsPage() {
                 <div className="bg-white border-2 border-gray-200 rounded-xl p-6 mb-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">Our Content</h3>
                   <p className="text-gray-700 leading-relaxed mb-3">
-                    All content on NewsWeb, including but not limited to text, graphics, logos, images, videos, audio clips, and software, is the property of NewsWeb or its content suppliers and is protected by copyright, trademark, and other intellectual property laws.
+                    All content on Khandwa News Portal, including but not limited to text, graphics, logos, images, videos, audio clips, and software, is the property of Khandwa News Portal or its content suppliers and is protected by copyright, trademark, and other intellectual property laws.
                   </p>
                   <p className="text-gray-700 leading-relaxed">
                     You may not reproduce, distribute, modify, create derivative works of, publicly display, or exploit any content without our express written permission.
@@ -145,7 +145,7 @@ export default function TermsAndConditionsPage() {
                 <div className="bg-white border-2 border-gray-200 rounded-xl p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">User-Generated Content</h3>
                   <p className="text-gray-700 leading-relaxed mb-3">
-                    By submitting content to NewsWeb (comments, reviews, articles, etc.), you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, publish, and distribute such content in any media.
+                    By submitting content to Khandwa News Portal (comments, reviews, articles, etc.), you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, publish, and distribute such content in any media.
                   </p>
                   <p className="text-gray-700 leading-relaxed">
                     You represent and warrant that you own or have the necessary rights to any content you submit and that such content does not violate any third-party rights.
@@ -234,7 +234,7 @@ export default function TermsAndConditionsPage() {
                 <h2 className="text-2xl font-black text-gray-900 mb-4 uppercase tracking-tight">Disclaimer of Warranties</h2>
                 <div className="bg-amber-50 border-2 border-amber-200 rounded-xl p-6">
                   <p className="text-gray-700 leading-relaxed mb-4">
-                    THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS. NEWSWEB MAKES NO WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO:
+                    THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS. KHANDWA NEWS PORTAL MAKES NO WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO:
                   </p>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-3">
@@ -270,7 +270,7 @@ export default function TermsAndConditionsPage() {
               <div className="flex-1">
                 <h2 className="text-2xl font-black mb-4 uppercase tracking-tight">Limitation of Liability</h2>
                 <p className="text-gray-300 leading-relaxed mb-4">
-                  TO THE MAXIMUM EXTENT PERMITTED BY LAW, NEWSWEB SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES.
+                  TO THE MAXIMUM EXTENT PERMITTED BY LAW, KHANDWA NEWS PORTAL SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES.
                 </p>
                 <p className="text-gray-300 leading-relaxed">
                   OUR TOTAL LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID US IN THE TWELVE (12) MONTHS BEFORE THE EVENT GIVING RISE TO LIABILITY, OR ONE HUNDRED DOLLARS ($100), WHICHEVER IS GREATER.
@@ -294,7 +294,7 @@ export default function TermsAndConditionsPage() {
                   <div className="bg-white border-2 border-gray-200 rounded-xl p-6">
                     <h3 className="text-lg font-bold text-gray-900 mb-2">Jurisdiction</h3>
                     <p className="text-gray-700 leading-relaxed">
-                      These Terms shall be governed by and construed in accordance with the laws of the jurisdiction where NewsWeb operates, without regard to its conflict of law provisions.
+                      These Terms shall be governed by and construed in accordance with the laws of India and the jurisdiction of Khandwa, Madhya Pradesh, without regard to conflict of law provisions.
                     </p>
                   </div>
                   <div className="bg-white border-2 border-gray-200 rounded-xl p-6">
@@ -322,12 +322,12 @@ export default function TermsAndConditionsPage() {
                   If you have any questions about these Terms and Conditions, please don't hesitate to reach out:
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <a href="mailto:legal@newsweb.com" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-gray-900 rounded-lg font-bold hover:bg-gray-100 transition-colors">
+                  <a href="mailto:legal@khandwanews.in" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-gray-900 rounded-lg font-bold hover:bg-gray-100 transition-colors">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                       <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                     </svg>
-                    legal@newsweb.com
+                    legal@khandwanews.in
                   </a>
                   <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-sm text-white rounded-lg font-bold hover:bg-white/20 transition-colors border-2 border-white/30">
                     Contact Support
@@ -343,7 +343,7 @@ export default function TermsAndConditionsPage() {
           {/* Agreement Notice */}
           <div className="mt-12 bg-gray-100 rounded-xl p-6 text-center">
             <p className="text-sm text-gray-600">
-              By using NewsWeb, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.
+              By using Khandwa News Portal, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.
             </p>
           </div>
         </div>

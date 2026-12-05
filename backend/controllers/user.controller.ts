@@ -30,8 +30,8 @@ export class UserController {
         }
         
         // Validate role
-        if (!['admin', 'author', 'editor'].includes(body.role)) {
-            return error("Invalid role. Must be admin, author, or editor", 400);
+        if (!['admin', 'author', 'editor', 'reader'].includes(body.role)) {
+            return error("Invalid role. Must be admin, author, editor, or reader", 400);
         }
         
         body["passwordHash"] = await bcrypt.hash(body.password, 10);
@@ -77,7 +77,7 @@ export class UserController {
             role: user.role,
             name: user.name,
             bio: user.bio,
-            profilePicture: user.profilePicture,
+            avatarUrl: user.avatarUrl,
             lastLogin: updatedUser?.lastLogin || new Date(),
             token 
         }, 200, "Login successful")

@@ -144,13 +144,21 @@ export default function VideoDetailPage() {
             <div className="lg:col-span-2">
               {/* Video Player */}
               <div className="relative aspect-video rounded-2xl overflow-hidden bg-black mb-6">
-                <iframe
-                  src={video.videoUrl}
-                  title={video.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="absolute inset-0 w-full h-full"
-                />
+                {video.videoUrl?.startsWith('/uploads/') ? (
+                  <video
+                    src={video.videoUrl}
+                    controls
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <iframe
+                    src={video.videoUrl}
+                    title={video.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="absolute inset-0 w-full h-full"
+                  />
+                )}
               </div>
 
               {/* Video Info */}

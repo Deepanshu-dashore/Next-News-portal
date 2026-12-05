@@ -17,11 +17,14 @@ export default function DashboardLayout({
   const pathname = usePathname();
   const router = useRouter();
 
-  // Protect the entire dashboard layout
+  // Protect the entire dashboard layout (staff only)
   useEffect(() => {
-    if (!isLoading && !user) {
-      console.log('Dashboard Layout - No user found, redirecting to login');
-      router.push(`/author-login?redirect=${pathname}`);
+    if (!isLoading) {
+      if (!user) {
+        router.push(`/author-login?redirect=${pathname}`);
+      } else if (user.role === 'reader') {
+        router.push('/');
+      }
     }
   }, [user, isLoading, router, pathname]);
 
@@ -37,8 +40,8 @@ export default function DashboardLayout({
     );
   }
 
-  // Don't render dashboard if not authenticated
-  if (!user) {
+  // Don't render dashboard if not authenticated or reader
+  if (!user || user.role === 'reader') {
     return null;
   }
 
@@ -66,7 +69,7 @@ export default function DashboardLayout({
                 <span className="font-medium">{user?.name}</span>
               </span>
               <span className="px-2 py-1 bg-white/10 rounded text-xs uppercase font-bold">
-                {user?.role}
+                {user?.role === 'author' ? 'Journalist' : user?.role}
               </span>
             </div>
             <div className="flex items-center gap-6">
@@ -101,7 +104,7 @@ export default function DashboardLayout({
         {/* Footer */}
         <footer className="bg-white border-t border-gray-200 py-4 px-8 mt-auto">
           <div className="flex items-center justify-between text-xs text-gray-600">
-            <p>© 2026 News Portal CMS. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Khandwa News Portal CMS. All rights reserved.</p>
             <div className="flex items-center gap-6">
               <Link href="/privacy" className="hover:text-gray-900">Privacy</Link>
               <Link href="/terms" className="hover:text-gray-900">Terms</Link>

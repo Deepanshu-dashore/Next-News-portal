@@ -10,7 +10,7 @@ interface Article {
   title: string;
   author: string;
   category: string;
-  status: 'draft' | 'published';
+  status: 'draft' | 'pending' | 'published' | 'rejected' | 'archived';
   views?: number;
   createdAt: string;
   slug: string;
@@ -159,22 +159,36 @@ export function ArticlesTable({ articles = [], onEdit, onDelete }: ArticlesTable
     }
   };
 
+  const availableCategories = Array.from(
+    new Set(mappedArticles.map((a) => a.category).filter(Boolean))
+  ).sort();
+
   const getCategoryColor = (category: string) => {
     const colors: { [key: string]: string } = {
+      'local news': 'bg-red-100 text-red-800',
+      'politics': 'bg-indigo-100 text-indigo-800',
+      'education': 'bg-teal-100 text-teal-800',
       'technology': 'bg-blue-100 text-blue-800',
       'business': 'bg-green-100 text-green-800',
       'sports': 'bg-orange-100 text-orange-800',
       'entertainment': 'bg-purple-100 text-purple-800',
-      'health': 'bg-red-100 text-red-800',
-      'science': 'bg-cyan-100 text-cyan-800',
     };
     return colors[category.toLowerCase()] || 'bg-gray-100 text-gray-800';
   };
 
   const getStatusColor = (status: string) => {
-    return status === 'published'
-      ? 'bg-green-100 text-green-800'
-      : 'bg-yellow-100 text-yellow-800';
+    switch (status) {
+      case 'published':
+        return 'bg-green-100 text-green-800';
+      case 'pending':
+        return 'bg-amber-100 text-amber-800';
+      case 'rejected':
+        return 'bg-red-100 text-red-800';
+      case 'archived':
+        return 'bg-gray-200 text-gray-800';
+      default:
+        return 'bg-yellow-100 text-yellow-800';
+    }
   };
 
   return (
@@ -201,12 +215,11 @@ export function ArticlesTable({ articles = [], onEdit, onDelete }: ArticlesTable
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-transparent outline-none"
             >
               <option value="all">All Categories</option>
-              <option value="technology">Technology</option>
-              <option value="business">Business</option>
-              <option value="sports">Sports</option>
-              <option value="entertainment">Entertainment</option>
-              <option value="health">Health</option>
-              <option value="science">Science</option>
+              {availableCategories.map((cat) => (
+                <option key={cat} value={cat.toLowerCase()}>
+                  {cat}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -219,7 +232,10 @@ export function ArticlesTable({ articles = [], onEdit, onDelete }: ArticlesTable
             >
               <option value="all">All Status</option>
               <option value="published">Published</option>
+              <option value="pending">Pending Approval</option>
               <option value="draft">Draft</option>
+              <option value="rejected">Rejected</option>
+              <option value="archived">Archived</option>
             </select>
           </div>
 

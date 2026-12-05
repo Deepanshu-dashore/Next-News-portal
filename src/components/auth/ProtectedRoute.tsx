@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
-  allowedRoles?: ('admin' | 'author' | 'editor')[];
+  allowedRoles?: ('admin' | 'author' | 'editor' | 'reader')[];
 }
 
 export default function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) {
@@ -17,11 +17,11 @@ export default function ProtectedRoute({ children, allowedRoles }: ProtectedRout
   useEffect(() => {
     if (!isLoading) {
       if (!user) {
-        // Not logged in, redirect to login
         router.push(`/author-login?redirect=${pathname}`);
+      } else if (user.role === 'reader') {
+        router.push('/');
       } else if (allowedRoles && !allowedRoles.includes(user.role)) {
-        // User doesn't have required role
-        // router.push('/unauthorized');
+        router.push('/unauthorized');
       }
     }
   }, [user, isLoading, router, pathname, allowedRoles]);
@@ -34,7 +34,7 @@ export default function ProtectedRoute({ children, allowedRoles }: ProtectedRout
     );
   }
 
-  if (!user) {
+  if (!user || user.role === 'reader') {
     return null;
   }
 

@@ -22,23 +22,28 @@ interface ArticleFormData {
   author: string;
   featuredImage: string | File | null;
   featuredImagePreview: string; // For preview display
+  videoUrl: string;
+  videoFile: File | null;
   tags: string[];
-  status: 'draft' | 'published';
+  status: 'draft' | 'pending' | 'published' | 'rejected' | 'archived';
   publishDate: string;
-  region: 'India' | 'World' | 'Custom'|string;
+  region: 'Khandwa' | 'Nimar' | 'Madhya Pradesh' | 'India' | 'World' | 'Custom' | string;
   customRegion: string;
+  isFeatured: boolean;
   isBreaking: boolean;
   isEditorPick: boolean;
 }
 
 interface ArticleFormProps {
-  initialData?: Omit<ArticleFormData, 'tags' | 'region' | 'customRegion' | 'isBreaking' | 'isEditorPick'> & {
+  initialData?: Omit<ArticleFormData, 'tags' | 'region' | 'customRegion' | 'isFeatured' | 'isBreaking' | 'isEditorPick' | 'videoUrl' | 'videoFile'> & {
     tags?: string[] | string;
     id?: string;
     region?: string;
     customRegion?: string;
+    isFeatured?: boolean;
     isBreaking?: boolean;
     isEditorPick?: boolean;
+    videoUrl?: string;
   };
   isEditing?: boolean;
   articleId?: string;
@@ -51,15 +56,18 @@ export function ArticleForm({ initialData, isEditing = false, articleId }: Artic
   const createArticle = useCreateArticle();
   const updateArticle = useUpdateArticle();
   const { data: categoriesData = [], isLoading: isLoadingCategories } = useCategories();
+  const canPublishDirectly = user?.role === 'admin' || user?.role === 'editor';
   
   // Handle categories data properly - it might be an object or array
   const categories = Array.isArray(categoriesData) ? categoriesData : (categoriesData?.data || []);
 
+  const standardRegions = ['Khandwa', 'Nimar', 'Madhya Pradesh', 'India', 'World', 'Custom'];
+
   const normalizeRegion = (region?: string, customRegion?: string) => {
     if (!region) {
-      return { region: 'India' as const, customRegion: '' };
+      return { region: 'Khandwa' as const, customRegion: '' };
     }
-    if (region === 'India' || region === 'World' || region === 'Custom') {
+    if (standardRegions.includes(region)) {
       return { region, customRegion: region === 'Custom' ? (customRegion || '') : '' };
     }
     return { region: 'Custom' as const, customRegion: region };
@@ -70,9 +78,12 @@ export function ArticleForm({ initialData, isEditing = false, articleId }: Artic
       ...initialData,
       featuredImage: null,
       featuredImagePreview: typeof initialData.featuredImage === 'string' ? (initialData.featuredImage || '') : '',
+      videoUrl: (initialData as any).videoUrl || '',
+      videoFile: null,
       tags: typeof initialData.tags === 'string' ? [] : (initialData.tags || []),
       author: user?.name || initialData.author || '',
       ...normalizeRegion((initialData as any).region, (initialData as any).customRegion),
+      isFeatured: (initialData as any).isFeatured ?? false,
       isBreaking: (initialData as any).isBreaking ?? false,
       isEditorPick: (initialData as any).isEditorPick ?? false,
     } : {
@@ -85,11 +96,14 @@ export function ArticleForm({ initialData, isEditing = false, articleId }: Artic
       author: user?.name || '',
       featuredImage: null,
       featuredImagePreview: '',
+      videoUrl: '',
+      videoFile: null,
       tags: [],
-      status: 'draft',
+      status: canPublishDirectly ? 'published' : 'pending',
       publishDate: new Date().toISOString().split('T')[0],
-      region: 'India',
+      region: 'Khandwa',
       customRegion: '',
+      isFeatured: false,
       isBreaking: false,
       isEditorPick: false,
     }
@@ -286,7 +300,10 @@ export function ArticleForm({ initialData, isEditing = false, articleId }: Artic
         status: formData.status,
         tags: formData.tags,
         featuredImage: formData.featuredImage || undefined,
+        videoFile: formData.videoFile,
+        videoUrl: formData.videoUrl.trim() || undefined,
         region: resolvedRegion,
+        isFeatured: formData.isFeatured,
         isBreaking: formData.isBreaking,
         isEditorPick: formData.isEditorPick,
       };
@@ -616,6 +633,49 @@ export function ArticleForm({ initialData, isEditing = false, articleId }: Artic
                 </div>
               </div>
             </div>
+
+            {/* Optional Video Clip Upload or URL */}
+            <div className="bg-white rounded-lg shadow p-6 space-y-4">
+              <label className="block text-sm font-bold text-gray-900">
+                Attach Video Report (Optional)
+              </label>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 mb-1.5">
+                    Upload Video File (MP4, WEBM, MOV)
+                  </label>
+                  <input
+                    type="file"
+                    accept="video/mp4,video/webm,video/quicktime"
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        videoFile: e.target.files?.[0] || null,
+                      }))
+                    }
+                    className="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-red-700 hover:file:bg-red-100"
+                  />
+                  {formData.videoFile && (
+                    <p className="text-xs text-green-700 mt-1 font-medium">
+                      Selected: {formData.videoFile.name}
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 mb-1.5">
+                    Or Paste YouTube Embed/Watch URL
+                  </label>
+                  <input
+                    type="text"
+                    name="videoUrl"
+                    value={formData.videoUrl}
+                    onChange={handleInputChange}
+                    placeholder="https://www.youtube.com/embed/..."
+                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 outline-none"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -642,13 +702,16 @@ export function ArticleForm({ initialData, isEditing = false, articleId }: Artic
 
           {/* Region */}
           <div className="bg-white rounded-lg shadow p-6">
-            <label className="block text-sm font-bold text-gray-900 mb-3">Region</label>
+            <label className="block text-sm font-bold text-gray-900 mb-3">Region / Area</label>
             <select
               name="region"
               value={formData.region}
               onChange={handleRegionChange}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-transparent outline-none"
             >
+              <option value="Khandwa">Khandwa</option>
+              <option value="Nimar">Nearby Regions (Nimar)</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
               <option value="India">India</option>
               <option value="World">World</option>
               <option value="Custom">Custom</option>
@@ -721,7 +784,7 @@ export function ArticleForm({ initialData, isEditing = false, articleId }: Artic
 
           {/* Status */}
           <div className="bg-white rounded-lg shadow p-6">
-            <label className="block text-sm font-bold text-gray-900 mb-3">Status</label>
+            <label className="block text-sm font-bold text-gray-900 mb-3">Publishing Status</label>
             <select
               name="status"
               value={formData.status}
@@ -729,8 +792,37 @@ export function ArticleForm({ initialData, isEditing = false, articleId }: Artic
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-transparent outline-none"
             >
               <option value="draft">Draft</option>
-              <option value="published">Published</option>
+              <option value="pending">Submit for Editor Approval</option>
+              {canPublishDirectly && <option value="published">Published (Live)</option>}
+              {canPublishDirectly && <option value="archived">Archived</option>}
             </select>
+            {!canPublishDirectly && (
+              <p className="text-xs text-amber-700 mt-2">
+                Journalist submissions go to Editors/Admins for approval before publishing.
+              </p>
+            )}
+          </div>
+
+          {/* Featured News Toggle */}
+          <div className="bg-white rounded-lg shadow p-6">
+            <label className="block text-sm font-bold text-gray-900 mb-3">Featured News</label>
+            <label className="flex items-center gap-3 cursor-pointer">
+              <div className="relative">
+                <input
+                  type="checkbox"
+                  name="isFeatured"
+                  checked={formData.isFeatured}
+                  onChange={handleToggleChange}
+                  className="sr-only peer"
+                />
+                <div className="w-12 h-6 bg-gray-300 rounded-full peer peer-checked:bg-amber-600 transition-all"></div>
+                <div className="absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform peer-checked:translate-x-6"></div>
+              </div>
+              <div>
+                <span className="text-sm font-medium text-gray-700">Feature in Hero Section</span>
+                <p className="text-xs text-gray-500">Pin this story to homepage featured slider</p>
+              </div>
+            </label>
           </div>
 
           {/* Breaking News Toggle */}

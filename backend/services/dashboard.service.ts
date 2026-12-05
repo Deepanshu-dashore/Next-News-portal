@@ -2,6 +2,7 @@ import { Artical } from '../models/articals.model';
 import { Video } from '../models/videos.model';
 import { User } from '../models/user.model';
 import { Category } from '../models/catergory.model';
+import { Comment } from '../models/comment.model';
 import connectDB from '../db/connect';
 
 export const getDashboardStats = async () => {
@@ -10,9 +11,12 @@ export const getDashboardStats = async () => {
     const [
       totalArticles,
       totalDrafts,
+      pendingArticles,
+      archivedArticles,
       totalVideoDrafts,
       totalVideos,
       totalUsers,
+      totalComments,
       recentArticles,
       articlesByCategory,
       activeCategories,
@@ -20,9 +24,12 @@ export const getDashboardStats = async () => {
     ] = await Promise.all([
       Artical.countDocuments({ status: 'published' }),
       Artical.countDocuments({ status: 'draft' }),
+      Artical.countDocuments({ status: 'pending' }),
+      Artical.countDocuments({ status: 'archived' }),
       Video.countDocuments({ status: 'draft' }),
       Video.countDocuments({ status: 'published' }),
       User.countDocuments(),
+      Comment.countDocuments(),
       Artical.find().sort({ createdAt: -1 }).limit(5).populate('authorId', 'name').populate('categoryId', 'name').lean(),
       Artical.aggregate([
         { $group: { _id: '$categoryId', count: { $sum: 1 } } },
@@ -41,9 +48,12 @@ export const getDashboardStats = async () => {
       stats: {
         totalArticles,
         totalDrafts,
+        pendingArticles,
+        archivedArticles,
         totalVideoDrafts,
         totalVideos,
         totalUsers,
+        totalComments,
         totalViews,
         activeCategories
       },

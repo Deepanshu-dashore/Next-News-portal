@@ -42,10 +42,11 @@ export interface CreateVideoData {
   slug?: string; // Optional - auto-generated on backend if not provided
   description: string;
   CategoryId: string;
-  videoUrl: string;
+  videoUrl?: string;
+  videoFile?: File | null;
   durationSeconds?: number;
   publishedAt?: string;
-  status?: 'draft' | 'published' | 'archived'|undefined;
+  status?: 'draft' | 'published' | 'archived' | undefined;
   uploadedBy: string;
   tags?: string[];
 }
@@ -88,8 +89,23 @@ export const videoApi = {
     return response.data;
   },
 
-  // Create video (protected)
+  // Create video (protected) - supports local video file upload or YouTube URL
   createVideo: async (data: CreateVideoData): Promise<SingleVideoResponse> => {
+    if (data.videoFile) {
+      const formData = new FormData();
+      formData.append('title', data.title);
+      formData.append('description', data.description);
+      formData.append('CategoryId', data.CategoryId);
+      formData.append('uploadedBy', data.uploadedBy);
+      formData.append('status', data.status || 'draft');
+      formData.append('durationSeconds', String(data.durationSeconds || 0));
+      formData.append('tags', JSON.stringify(data.tags || []));
+      formData.append('videoFile', data.videoFile);
+      const response = await apiClient.post('/video', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      return response.data;
+    }
     const response = await apiClient.post('/video', data);
     return response.data;
   },

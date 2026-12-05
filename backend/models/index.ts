@@ -1,6 +1,7 @@
 // models/index.ts
-import './user.model.ts';
-import './videos.model.ts';
-import './catergory.model.ts';
-import './articals.model.ts';
-import './subscriber.model.ts';
+import './user.model';
+import './videos.model';
+import './catergory.model';
+import './articals.model';
+import './subscriber.model';
+import './comment.model';

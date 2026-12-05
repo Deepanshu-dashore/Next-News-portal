@@ -4,8 +4,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy - NewsWeb',
-  description: 'Learn how NewsWeb collects, uses, and protects your personal information.',
+  title: 'Privacy Policy - Khandwa News Portal',
+  description: 'Learn how Khandwa News Portal collects, uses, and protects your personal information.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
               <div>
                 <h2 className="text-3xl font-black text-gray-900 mb-4 uppercase tracking-tight">Introduction</h2>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  Welcome to NewsWeb. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you about how we look after your personal data when you visit our website and tell you about your privacy rights and how the law protects you.
+                  Welcome to Khandwa News Portal. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you about how we look after your personal data when you visit our website and tell you about your privacy rights and how the law protects you.
                 </p>
                 <p className="text-gray-700 leading-relaxed">
                   This privacy policy applies to information we collect about you when you use our website, mobile applications, or interact with us through other channels.
@@ -311,12 +311,12 @@ export default function PrivacyPolicyPage() {
                   If you have any questions or concerns about this privacy policy or our data practices, please contact us:
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <a href="mailto:privacy@newsweb.com" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-gray-900 rounded-lg font-bold hover:bg-gray-100 transition-colors">
+                  <a href="mailto:privacy@khandwanews.in" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-gray-900 rounded-lg font-bold hover:bg-gray-100 transition-colors">
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                       <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                     </svg>
-                    privacy@newsweb.com
+                    privacy@khandwanews.in
                   </a>
                   <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-sm text-white rounded-lg font-bold hover:bg-white/20 transition-colors border-2 border-white/30">
                     Contact Support

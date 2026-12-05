@@ -18,6 +18,7 @@ export interface VideoUploadFormData {
   title: string;
   description: string;
   videoUrl: string;
+  videoFile?: File | null;
   CategoryId: string;
   tags: string[];
   durationSeconds?: number;
@@ -26,11 +27,15 @@ export interface VideoUploadFormData {
 }
 
 export default function VideoUploadForm({ onSubmit, onCancel, onPreview, showPreviewButton = true, isLoading, initialData }: VideoUploadFormProps) {
+  const [uploadMode, setUploadMode] = useState<'file' | 'youtube'>(
+    initialData?.videoUrl && !initialData.videoUrl.startsWith('/uploads/') ? 'youtube' : 'youtube'
+  );
   const [formData, setFormData] = useState<VideoUploadFormData>(
     initialData || {
       title: '',
       description: '',
       videoUrl: '',
+      videoFile: null,
       CategoryId: '',
       tags: [],
       durationSeconds: 0,
@@ -69,10 +74,16 @@ export default function VideoUploadForm({ onSubmit, onCancel, onPreview, showPre
       newErrors.description = 'Description is required';
     }
 
-    if (!formData.videoUrl.trim()) {
-      newErrors.videoUrl = 'Video URL is required';
-    } else if (!formData.videoUrl.includes('youtube.com') && !formData.videoUrl.includes('youtu.be')) {
-      newErrors.videoUrl = 'Please enter a valid YouTube URL';
+    if (uploadMode === 'file') {
+      if (!formData.videoFile && !formData.videoUrl.startsWith('/uploads/')) {
+        newErrors.videoUrl = 'Please choose a video file (MP4, WEBM, MOV)';
+      }
+    } else {
+      if (!formData.videoUrl.trim()) {
+        newErrors.videoUrl = 'Video URL is required';
+      } else if (!formData.videoUrl.includes('youtube.com') && !formData.videoUrl.includes('youtu.be')) {
+        newErrors.videoUrl = 'Please enter a valid YouTube URL';
+      }
     }
 
     if (!formData.CategoryId) {
@@ -120,6 +131,7 @@ export default function VideoUploadForm({ onSubmit, onCancel, onPreview, showPre
   const isPreviewDisabled = (): boolean => {
     return !formData.title.trim() || 
            !formData.description.trim() || 
+           uploadMode === 'file' ||
            !formData.videoUrl.trim() || 
            (!formData.videoUrl.includes('youtube.com') && !formData.videoUrl.includes('youtu.be')) ||
            !formData.CategoryId ||
@@ -168,22 +180,63 @@ export default function VideoUploadForm({ onSubmit, onCancel, onPreview, showPre
           {errors.description && <p className="mt-1 text-sm text-red-600 font-medium">{errors.description}</p>}
         </div>
 
-        {/* Video URL */}
+        {/* Video Source: File Upload or YouTube URL */}
         <div>
-          <label htmlFor="videoUrl" className="block text-sm font-bold text-gray-900 mb-2 uppercase tracking-wide">
-            YouTube URL <span className="text-red-600">*</span>
+          <label className="block text-sm font-bold text-gray-900 mb-2 uppercase tracking-wide">
+            Video Source <span className="text-red-600">*</span>
           </label>
-          <input
-            type="text"
-            id="videoUrl"
-            value={formData.videoUrl}
-            onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
-            className={`w-full px-4 py-2.5 border  rounded-lg focus:ring-2 focus:ring-red-600/20 outline-none transition-all ${
-              errors.videoUrl ? 'border-red-500' : 'border-gray-300 focus:border-red-600'
-            }`}
-            placeholder="https://youtube.com/embed/..."
-            disabled={isLoading}
-          />
+          <div className="flex gap-2 mb-3">
+            <button
+              type="button"
+              onClick={() => setUploadMode('youtube')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer ${
+                uploadMode === 'youtube' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700'
+              }`}
+            >
+              YouTube URL
+            </button>
+            <button
+              type="button"
+              onClick={() => setUploadMode('file')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer ${
+                uploadMode === 'file' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700'
+              }`}
+            >
+              Upload Video File
+            </button>
+          </div>
+
+          {uploadMode === 'file' ? (
+            <div className="border-2 border-dashed border-gray-300 rounded-xl p-5 bg-gray-50">
+              <input
+                type="file"
+                accept="video/mp4,video/webm,video/quicktime"
+                onChange={(e) =>
+                  setFormData({ ...formData, videoFile: e.target.files?.[0] || null })
+                }
+                disabled={isLoading}
+                className="w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-red-600 file:text-white hover:file:bg-red-700"
+              />
+              <p className="mt-2 text-xs text-gray-500">Supported formats: MP4, WEBM, MOV</p>
+              {formData.videoFile && (
+                <p className="mt-2 text-xs font-semibold text-green-700">
+                  Ready to upload: {formData.videoFile.name}
+                </p>
+              )}
+            </div>
+          ) : (
+            <input
+              type="text"
+              id="videoUrl"
+              value={formData.videoUrl}
+              onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value, videoFile: null })}
+              className={`w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-red-600/20 outline-none transition-all ${
+                errors.videoUrl ? 'border-red-500' : 'border-gray-300 focus:border-red-600'
+              }`}
+              placeholder="https://www.youtube.com/watch?v=... or https://youtube.com/embed/..."
+              disabled={isLoading}
+            />
+          )}
           {errors.videoUrl && <p className="mt-1 text-sm text-red-600 font-medium">{errors.videoUrl}</p>}
         </div>
 

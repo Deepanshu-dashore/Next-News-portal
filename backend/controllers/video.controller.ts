@@ -1,7 +1,9 @@
 import { VideoService } from "../services/video.services";
 import { success, error } from "../utlis/response.utlis";
-import { authMiddleware } from "../middleware/auth.middleware";
+import { authMiddleware, hasRole } from "../middleware/auth.middleware";
 import { generateVideoSlug, generateSlug, toSlug } from "../utlis/slug.utlis";
+import { writeFile, mkdir } from "fs/promises";
+import { join } from "path";
 
 export class VideoController {
 
@@ -30,44 +32,89 @@ export class VideoController {
             return error("Unauthorized request", 401);
         }
 
-        const body = await req.json();
+        const contentType = req.headers.get("content-type") || "";
+        let body: any = {};
+
+        if (contentType.includes("multipart/form-data")) {
+            const formData = await req.formData();
+            const videoFile = formData.get("videoFile") as File | null;
+            const tagsRaw = formData.get("tags")?.toString() || "[]";
+            let parsedTags: string[] = [];
+            try {
+                parsedTags = JSON.parse(tagsRaw);
+            } catch {
+                parsedTags = tagsRaw.split(",").map((t) => t.trim()).filter(Boolean);
+            }
+
+            body = {
+                title: formData.get("title")?.toString()?.trim(),
+                description: formData.get("description")?.toString()?.trim(),
+                CategoryId: formData.get("CategoryId")?.toString(),
+                videoUrl: formData.get("videoUrl")?.toString()?.trim() || "",
+                durationSeconds: Number(formData.get("durationSeconds") || 0),
+                status: formData.get("status")?.toString() || "draft",
+                uploadedBy: formData.get("uploadedBy")?.toString() || authenticated.id,
+                tags: parsedTags,
+            };
+
+            if (videoFile && videoFile.size > 0) {
+                const allowedTypes = ["video/mp4", "video/webm", "video/quicktime"];
+                if (!allowedTypes.includes(videoFile.type)) {
+                    return error("Invalid video format. Supported: MP4, WEBM, MOV", 400);
+                }
+                const buffer = Buffer.from(await videoFile.arrayBuffer());
+                const uploadDir = join(process.cwd(), "public", "uploads", "videos");
+                await mkdir(uploadDir, { recursive: true });
+                const ext = videoFile.name.split(".").pop() || "mp4";
+                const filename = `video-${Date.now()}.${ext}`;
+                await writeFile(join(uploadDir, filename), buffer);
+                body.videoUrl = `/uploads/videos/${filename}`;
+            }
+        } else {
+            body = await req.json();
+            if (!body.uploadedBy) {
+                body.uploadedBy = authenticated.id;
+            }
+        }
 
         // Validate required fields
         if (!body.title || !body.description || !body.CategoryId || !body.videoUrl || !body.uploadedBy) {
-            return error("Title, Description, Category, Video URL and Uploaded By are required", 400);
+            return error("Title, Description, Category, Video file or YouTube URL, and Uploaded By are required", 400);
         }
 
         // Auto-generate slug if not provided
         if (!body.slug) {
             body.slug = generateVideoSlug(body.title);
         } else {
-            // Ensure provided slug is properly formatted
             body.slug = toSlug(body.slug);
         }
 
-        if(body.status === 'published'){
+        if (!hasRole(authenticated, ["admin", "editor"]) && body.status === "published") {
+            body.status = "draft";
+        }
+
+        if (body.status === "published") {
             body.publishedAt = new Date();
         }
 
         // Check if slug already exists
         const existingVideo = await VideoService.getVideoBySlug(body.slug);
         if (existingVideo) {
-            // Make slug unique by adding timestamp
             body.slug = generateSlug(body.title, {
                 addTimestamp: true,
-                timestampFormat: 'timestamp',
-                maxLength: 80
+                timestampFormat: "timestamp",
+                maxLength: 80,
             });
         }
 
-        // Validate YouTube URL
-        const youtubeId = VideoController.extractYouTubeId(body.videoUrl);
-        if (!youtubeId) {
-            return error("Invalid YouTube URL. Please provide a valid YouTube video URL", 400);
+        // If not a local upload, validate and normalize YouTube URL
+        if (!body.videoUrl.startsWith("/uploads/")) {
+            const youtubeId = VideoController.extractYouTubeId(body.videoUrl);
+            if (!youtubeId) {
+                return error("Please upload a video file or provide a valid YouTube video URL", 400);
+            }
+            body.videoUrl = `https://www.youtube.com/embed/${youtubeId}`;
         }
-
-        // Optionally normalize the URL to embed format
-        body.videoUrl = `https://www.youtube.com/embed/${youtubeId}`;
 
         const video = await VideoService.createVideo(body);
         return success(video, 201, "Video created successfully");
@@ -107,8 +154,8 @@ export class VideoController {
 
         const body = await req.json();
 
-        // If videoUrl is being updated, validate it
-        if (body.videoUrl) {
+        // If videoUrl is being updated and not local, validate YouTube URL
+        if (body.videoUrl && !body.videoUrl.startsWith("/uploads/")) {
             const youtubeId = VideoController.extractYouTubeId(body.videoUrl);
             if (!youtubeId) {
                 return error("Invalid YouTube URL. Please provide a valid YouTube video URL", 400);

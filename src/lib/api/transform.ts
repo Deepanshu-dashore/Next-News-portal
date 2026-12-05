@@ -14,6 +14,7 @@ export function transformArticle(article: Article | any) {
     content: article.content,
     image: article.heroImageUrl || '/placeholder-article.jpg',
     heroImageUrl: article.heroImageUrl,
+    videoUrl: article.videoUrl || '',
     category: (article.categoryId as any)?.name || (article as any).category?.name || 'Uncategorized',
     categorySlug: (article.categoryId as any)?.slug || (article as any).category?.slug || '',
     author: {
@@ -25,6 +26,7 @@ export function transformArticle(article: Article | any) {
     updatedAt: article.updatedAt,
     readTime: article.readTimeMinutes || 5,
     views: article.viewCount?.length || 0,
+    likes: article.likes?.length || 0,
     tags: article.tags || [],
     isFeatured: article.isFeatured || false,
     isEditorPick: article.isEditorPick || false,

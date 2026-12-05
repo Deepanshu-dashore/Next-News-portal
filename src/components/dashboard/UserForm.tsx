@@ -176,9 +176,10 @@ export function UserForm({ initialData, isEditing = false, onSubmit }: UserFormP
               onChange={handleChange}
               className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600/20 focus:border-red-600 outline-none transition-all"
             >
-              <option value="author">Author</option>
+              <option value="author">Journalist (Author)</option>
               <option value="editor">Editor</option>
               <option value="admin">Admin</option>
+              <option value="reader">Reader</option>
             </select>
             <p className="text-gray-500 text-xs mt-1">Permission level</p>
           </div>

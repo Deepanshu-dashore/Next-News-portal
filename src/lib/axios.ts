@@ -35,10 +35,11 @@ apiClient.interceptors.response.use(
     // Handle specific error cases here
     console.warn("This Error is from axios instance");
     console.log('API Error:', error.response?.data || error.message);
-    if (error.response?.status === 401) {
+    const reqUrl = error.config?.url || '';
+    if (error.response?.status === 401 && !reqUrl.includes('/user/login')) {
       // Handle unauthorized access - clear cookies and redirect
       clearAuthCookies();
-      if (typeof window !== 'undefined') {
+      if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/author-login')) {
         window.location.href = '/author-login';
       }
     }

@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Icon } from '@iconify/react';
+import { useAuth } from '@/src/contexts/AuthContext';
 
 interface SubTab {
   name: string;
@@ -17,6 +17,7 @@ interface SidebarTab {
   href: string;
   icon: string;
   badge?: number | string;
+  roles?: ('admin' | 'editor' | 'author')[];
   submenu?: SubTab[];
 }
 
@@ -27,15 +28,18 @@ const sidebarTabs: SidebarTab[] = [
     icon: 'lucide:layout-dashboard',
   },
   {
+    name: 'Content Approval',
+    href: '/dashboard/approval',
+    icon: 'lucide:check-square',
+    roles: ['admin', 'editor'],
+  },
+  {
     name: 'Articles',
     href: '/dashboard/articles',
     icon: 'lucide:file-text',
     submenu: [
       { name: 'All Articles', href: '/dashboard/articles', icon: 'lucide:list' },
       { name: 'Add Article', href: '/dashboard/articles/new', icon: 'lucide:plus' },
-      // { name: 'Published', href: '/dashboard/articles/published', icon: 'lucide:check-circle' },
-      // { name: 'Drafts', href: '/dashboard/articles/drafts', icon: 'lucide:edit' },
-      // { name: 'Analytics', href: '/dashboard/articles/analytics', icon: 'lucide:bar-chart' },
     ],
   },
   {
@@ -45,28 +49,32 @@ const sidebarTabs: SidebarTab[] = [
     submenu: [
       { name: 'All Videos', href: '/dashboard/videos', icon: 'lucide:list' },
       { name: 'Upload New', href: '/dashboard/videos/upload', icon: 'lucide:upload' },
-      // { name: 'Published', href: '/dashboard/videos/published', icon: 'lucide:check-circle' },
-      // { name: 'Processing', href: '/dashboard/videos/processing', icon: 'lucide:loader' },
     ],
+  },
+  {
+    name: 'Comments',
+    href: '/dashboard/comments',
+    icon: 'lucide:message-square',
+    roles: ['admin', 'editor'],
   },
   {
     name: 'Categories',
     href: '/dashboard/categories',
     icon: 'lucide:folder-open',
+    roles: ['admin', 'editor'],
     submenu: [
       { name: 'All Categories', href: '/dashboard/categories', icon: 'lucide:list' },
       { name: 'Create New', href: '/dashboard/categories/new', icon: 'lucide:plus' },
-      // { name: 'Manage', href: '/dashboard/categories/manage', icon: 'lucide:settings' },
     ],
   },
   {
     name: 'Users',
     href: '/dashboard/users',
     icon: 'lucide:users',
+    roles: ['admin', 'editor'],
     submenu: [
       { name: 'All Users', href: '/dashboard/users', icon: 'lucide:list' },
-      // { name: 'Roles', href: '/dashboard/users/roles', icon: 'lucide:shield' },
-      // { name: 'Permissions', href: '/dashboard/users/permissions', icon: 'lucide:lock' },
+      { name: 'Add User', href: '/dashboard/users/new', icon: 'lucide:user-plus' },
     ],
   },
   {
@@ -78,21 +86,11 @@ const sidebarTabs: SidebarTab[] = [
     name: 'Subscribers',
     href: '/dashboard/subscribers',
     icon: 'lucide:mail',
+    roles: ['admin', 'editor'],
     submenu: [
-        { name: 'All Subscribers', href: '/dashboard/subscribers', icon: 'lucide:list' },
-    ]
+      { name: 'All Subscribers', href: '/dashboard/subscribers', icon: 'lucide:list' },
+    ],
   },
-//   {
-//     name: 'Settings',
-//     href: '/dashboard/settings',
-//     icon: 'lucide:settings',
-//     submenu: [
-//       { name: 'General', href: '/dashboard/settings', icon: 'lucide:sliders' },
-//       { name: 'SEO', href: '/dashboard/settings/seo', icon: 'lucide:search' },
-//       { name: 'Email', href: '/dashboard/settings/email', icon: 'lucide:mail' },
-//       { name: 'Security', href: '/dashboard/settings/security', icon: 'lucide:lock' },
-//     ],
-//   },
 ];
 
 
@@ -185,14 +183,19 @@ function SidebarItem({ tab, isActive, isExpanded, onToggle, pathname }: SidebarI
 
 export function EditorSidebar() {
   const pathname = usePathname();
+  const { user } = useAuth();
   const [expandedItems, setExpandedItems] = useState<string>();
 
+  const visibleTabs = sidebarTabs.filter(
+    (tab) => !tab.roles || (user?.role && tab.roles.includes(user.role as any))
+  );
+
   const toggleExpand = (name: string) => {
-    setExpandedItems(name===expandedItems ? undefined : name);
+    setExpandedItems(name === expandedItems ? undefined : name);
   };
 
   const getActiveSubmenu = () => {
-    for (const tab of sidebarTabs) {
+    for (const tab of visibleTabs) {
       if (tab.submenu) {
         const hasActive = tab.submenu.some((sub) => pathname === sub.href);
         if (hasActive) return tab.name;
@@ -209,23 +212,24 @@ export function EditorSidebar() {
     <aside className="w-72 bg-white border-r border-gray-200 h-screen sticky top-0 flex flex-col">
       {/* Sidebar Header */}
       <div className="p-6 border-b border-gray-200 bg-linear-to-br from-red-50 to-orange-50">
-        <div className="flex items-center justify-center">
-          <div className="w-full max-w-40">
-            <Image
-              src="/logo.png"
-              alt="News Portal"
-              width={160}
-              height={48}
-              className="w-full h-auto"
-              priority
-            />
+        <Link href="/dashboard" className="flex items-center gap-3">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-red-600 text-white font-black text-sm shadow-sm shrink-0">
+            KN
+          </span>
+          <div className="leading-tight">
+            <p className="font-black text-sm uppercase tracking-tight text-gray-900">
+              Khandwa News
+            </p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-red-600">
+              Portal CMS
+            </p>
           </div>
-        </div>
+        </Link>
       </div>
 
       {/* Navigation Items */}
       <nav className="p-4 space-y-2 flex-1 overflow-y-auto SideBarHide">
-        {sidebarTabs.map((tab) => {
+        {visibleTabs.map((tab) => {
           const isActive = pathname === tab.href || 
                           (tab.href !== '/dashboard' && pathname.startsWith(tab.href));
           const isExpanded = Boolean(expandedItems === tab.name || 
@@ -247,10 +251,13 @@ export function EditorSidebar() {
       {/* Sidebar Footer */}
       <div className="p-4 border-t border-gray-200 mt-auto">
         <div className="bg-blue-50 rounded-lg p-3 text-center">
-          <p className="text-xs font-semibold text-blue-900 mb-2">Need Help?</p>
-          <button className="w-full px-3 py-2 bg-blue-600 text-white text-xs font-bold rounded-lg hover:bg-blue-700 transition-colors">
-            Documentation
-          </button>
+          <p className="text-xs font-semibold text-blue-900 mb-2">Khandwa Newsroom</p>
+          <Link
+            href="/archive"
+            className="block w-full px-3 py-2 bg-blue-600 text-white text-xs font-bold rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            View Public Archive
+          </Link>
         </div>
       </div>
     </aside>

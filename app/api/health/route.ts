@@ -5,7 +5,7 @@ export async function GET() {
   return NextResponse.json(
     {
       ok: true,
-      service: 'news-portal',
+      service: 'khandwa-news-portal',
       status: 'healthy',
       timestamp: new Date().toISOString(),
     },

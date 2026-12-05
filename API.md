@@ -1,8 +1,8 @@
-# NewsWeb - API Documentation
+# Khandwa Khandwa News Portal - API Documentation
 
 ## 📡 API Overview
 
-Complete REST API reference for NewsWeb. All endpoints require proper authentication (except health check and public reads).
+Complete REST API reference for Khandwa Khandwa News Portal. All endpoints require proper authentication (except health check and public reads).
 
 **Base URL**: `/api`
 
@@ -780,7 +780,7 @@ curl -X POST http://localhost:3000/api/article \
 
 ### Using Postman
 
-1. Import collection from `postman/NewsWeb.postman_collection.json`
+1. Import collection from `postman/Khandwa Khandwa News Portal.postman_collection.json`
 2. Set environment variables
 3. Run requests
 
@@ -797,3 +797,28 @@ See `.http` files in `api/` directory
 **API Documentation Last Updated**: February 2, 2026
 
 For more details, check [ARCHITECTURE.md](./ARCHITECTURE.md)
+
+
+---
+
+## Khandwa News Portal Additional Endpoints
+
+### Archive News
+- `GET /api/article/archive?year=2026&month=12&category=local-news&status=all&q=&page=1&limit=12`
+  - Returns paginated published & archived articles along with available archive years.
+
+### Content Approval Workflow (Admin / Editor)
+- `PATCH /api/article/:id/status`
+  - Body: `{ "status": "published" | "rejected" | "archived" | "draft", "rejectionReason"?: string }`
+  - Requires JWT with `admin` or `editor` role.
+
+### Search by Title & Category
+- `GET /api/article/search?q=<titleOrKeyword>&category=<categorySlugOrId>&region=<region>`
+
+### Reader Comments & Engagement
+- `GET /api/article/:id/comments` — List approved comments for an article
+- `POST /api/article/:id/comments` — Post a reader comment `{ authorName, authorEmail?, content }`
+- `GET /api/comment?status=all|approved|rejected` — List all comments for moderation (Admin / Editor)
+- `PATCH /api/comment/:id` — Like a comment (`{ action: "like", visitorId }`) or moderate (`{ status: "approved" | "rejected" }`, Admin / Editor)
+- `DELETE /api/comment/:id` — Delete a comment (Admin / Editor)
+- `POST /api/article/:id/stats` — Track article view or toggle like (`{ action: "view" | "like", visitorId }`)

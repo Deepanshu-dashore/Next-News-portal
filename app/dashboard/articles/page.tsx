@@ -41,6 +41,7 @@ export default function ArticlesPage() {
   const stats = {
     total: articles.length,
     published: articles.filter(a => a.status === 'published').length,
+    pending: articles.filter(a => a.status === 'pending').length,
     drafts: articles.filter(a => a.status === 'draft').length,
     views: articles.reduce((sum, a) => sum + (a.views || 0), 0),
   };
@@ -77,9 +78,11 @@ export default function ArticlesPage() {
             <p className="text-green-600 text-xs font-semibold mt-2">{Math.round((stats.published / stats.total) * 100) || 0}% published</p>
           </div>
           <div className="bg-white rounded-lg shadow p-6 border-l-4 border-yellow-600">
-            <p className="text-gray-600 text-sm font-semibold mb-1">Drafts</p>
-            <p className="text-3xl font-bold text-gray-900">{stats.drafts}</p>
-            <p className="text-gray-600 text-xs font-semibold mt-2">Pending review</p>
+            <p className="text-gray-600 text-sm font-semibold mb-1">Pending / Drafts</p>
+            <p className="text-3xl font-bold text-gray-900">{stats.pending} / {stats.drafts}</p>
+            <Link href="/dashboard/approval" className="text-amber-700 hover:underline text-xs font-semibold mt-2 inline-block">
+              Open approval queue →
+            </Link>
           </div>
           <div className="bg-white rounded-lg shadow p-6 border-l-4 border-purple-600">
             <p className="text-gray-600 text-sm font-semibold mb-1">Total Views</p>

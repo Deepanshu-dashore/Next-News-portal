@@ -18,10 +18,19 @@ export interface ArticleData {
     name: string;
     email: string;
   };
-  status: 'draft' | 'published';
+  status: 'draft' | 'pending' | 'published' | 'rejected' | 'archived';
+  rejectionReason?: string;
   tags?: string[];
   featuredImage?: string;
+  heroImageUrl?: string;
+  videoUrl?: string;
+  isBreaking?: boolean;
+  isEditorPick?: boolean;
+  isFeatured?: boolean;
+  region?: string;
   views?: number;
+  viewCount?: string[];
+  likes?: string[];
   createdAt: string;
   publishedAt?: string;
   updatedAt?: string;
@@ -45,11 +54,14 @@ interface ArticlesResponse {
   content: string;
   categoryId: string;
   authorId?: string;
-  status?: 'draft' | 'published';
+  status?: 'draft' | 'pending' | 'published' | 'rejected' | 'archived';
   tags?: string[];
   featuredImage?: string | File;
+  videoFile?: File | null;
+  videoUrl?: string;
   publishedAt?: string;
   region?: string;
+  isFeatured?: boolean;
   isBreaking?: boolean;
   isEditorPick?: boolean;
 }
@@ -70,8 +82,15 @@ export function useCreateArticle() {
       formData.append('authorId', data.authorId || '');
       formData.append('status', data.status || 'draft');
       formData.append('region', data.region || '');
+      formData.append('isFeatured', String(data.isFeatured || false));
       formData.append('isBreaking', String(data.isBreaking || false));
       formData.append('isEditorPick', String(data.isEditorPick || false));
+      if (data.videoUrl !== undefined) {
+        formData.append('videoUrl', data.videoUrl);
+      }
+      if (data.videoFile) {
+        formData.append('videoFile', data.videoFile);
+      }
       
       // Append tags as JSON string or individual items
       if (data.tags && data.tags.length > 0) {
@@ -210,8 +229,15 @@ export function useUpdateArticle() {
       formData.append('categoryId', data.categoryId);
       formData.append('status', data.status || 'draft');
       formData.append('region', data.region || '');
+      formData.append('isFeatured', String(data.isFeatured || false));
       formData.append('isBreaking', String(data.isBreaking || false));
       formData.append('isEditorPick', String(data.isEditorPick || false));
+      if (data.videoUrl !== undefined) {
+        formData.append('videoUrl', data.videoUrl);
+      }
+      if (data.videoFile) {
+        formData.append('videoFile', data.videoFile);
+      }
       
       // Append tags as JSON string
       if (data.tags && data.tags.length > 0) {

@@ -134,11 +134,11 @@ export default function VideosPage() {
             <div>
               <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter text-gray-100">Watch &amp; Learn</h1>
               <p className="text-sm md:text-base text-gray-400 mt-3 max-w-2xl">
-                Curated explainers, pressers, and lifestyle snippets streaming straight from the NewsWeb studio. Catch the latest breakdowns without endless scrolling.
+                Local ground reports, press briefings, campus highlights, and regional explainers from the Khandwa News Portal studio.
               </p>
             </div>
             <Link
-              href="#"
+              href="/contact"
               className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-(--accent-primary) hover:text-gray-200"
             >
               Request a video topic

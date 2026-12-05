@@ -1,6 +1,6 @@
 import { ArticalService } from "../services/artical.servies";
 import { success, error } from "../utlis/response.utlis";
-import { authMiddleware } from "../middleware/auth.middleware";
+import { authMiddleware, hasRole } from "../middleware/auth.middleware";
 import { generateUniqueSlugWithDateTime } from "../utlis/slug.utlis";
 import { writeFile, mkdir, unlink } from 'fs/promises';
 import { join } from 'path';
@@ -10,7 +10,7 @@ import { User } from "../models/user.model";
 
 export class ArticalController {
 
-    // Create article with image upload
+    // Create article with image (and optional video) upload
     static async createArtical(req: Request) {
         const authenticated = authMiddleware(req);
         if (!authenticated) {
@@ -27,13 +27,15 @@ export class ArticalController {
             const categoryId = formData.get('categoryId')?.toString();
             const tagsRaw = formData.get('tags')?.toString();
             const readTimeMinutes = formData.get('readTimeMinutes')?.toString();
-            const status = formData.get('status')?.toString() || 'draft';
+            let status = formData.get('status')?.toString() || 'draft';
             const isFeatured = formData.get('isFeatured') === 'true';
             const isEditorPick = formData.get('isEditorPick') === 'true';
             const isBreaking = formData.get('isBreaking') === 'true';
-            const region = formData.get('region')?.toString();
+            const region = formData.get('region')?.toString() || 'Khandwa';
             const heroImage = formData.get('heroImage') as File | null;
-            const authorId = formData.get('authorId')?.toString() || '';
+            const videoFile = formData.get('videoFile') as File | null;
+            const videoUrlInput = formData.get('videoUrl')?.toString()?.trim();
+            const authorId = formData.get('authorId')?.toString() || authenticated.id;
 
             // Validation
             if (!title) {
@@ -57,9 +59,16 @@ export class ArticalController {
             }
 
             // Validate image type
-            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
             if (!allowedTypes.includes(heroImage.type)) {
                 return error("Invalid image format", 400);
+            }
+
+            // Role-based publishing workflow:
+            // Journalists (author) submit articles for editorial approval instead of direct publish
+            const canPublishDirectly = hasRole(authenticated, ['admin', 'editor']);
+            if (!canPublishDirectly && status === 'published') {
+                status = 'pending';
             }
 
             // Verify category
@@ -83,12 +92,28 @@ export class ArticalController {
             const uploadDir = join(process.cwd(), 'public', 'uploads', 'articles');
             await mkdir(uploadDir, { recursive: true });
 
-            const extension = heroImage.type.split('/')[1];
+            const extension = heroImage.type.split('/')[1] || 'jpg';
             const filename = `article-${Date.now()}.${extension}`;
             const filepath = join(uploadDir, filename);
 
             await writeFile(filepath, buffer);
             const heroImageUrl = `/uploads/articles/${filename}`;
+
+            // Optional video upload or URL
+            let resolvedVideoUrl = videoUrlInput || undefined;
+            if (videoFile && videoFile.size > 0) {
+                const allowedVideoTypes = ['video/mp4', 'video/webm', 'video/quicktime'];
+                if (!allowedVideoTypes.includes(videoFile.type)) {
+                    return error("Invalid video format. Supported: MP4, WEBM, MOV", 400);
+                }
+                const videoBuffer = Buffer.from(await videoFile.arrayBuffer());
+                const videoDir = join(process.cwd(), 'public', 'uploads', 'videos');
+                await mkdir(videoDir, { recursive: true });
+                const videoExt = videoFile.name.split('.').pop() || 'mp4';
+                const videoFilename = `article-video-${Date.now()}.${videoExt}`;
+                await writeFile(join(videoDir, videoFilename), videoBuffer);
+                resolvedVideoUrl = `/uploads/videos/${videoFilename}`;
+            }
 
             // Safe tags parsing
             let parsedTags: string[] = [];
@@ -97,7 +122,7 @@ export class ArticalController {
                     parsedTags = JSON.parse(tagsRaw);
                     if (!Array.isArray(parsedTags)) parsedTags = [];
                 } catch {
-                    parsedTags = tagsRaw.split(',').map(t => t.trim());
+                    parsedTags = tagsRaw.split(',').map(t => t.trim()).filter(Boolean);
                 }
             }
 
@@ -110,6 +135,7 @@ export class ArticalController {
                 categoryId,
                 authorId,
                 heroImageUrl,
+                videoUrl: resolvedVideoUrl,
                 tags: parsedTags,
                 readTimeMinutes: readTimeMinutes ? Number(readTimeMinutes) : undefined,
                 status,
@@ -118,11 +144,15 @@ export class ArticalController {
                 isBreaking,
                 region,
                 publishedAt: status === 'published' ? new Date() : undefined,
+                approvedBy: status === 'published' ? authenticated.id : undefined,
+                approvedAt: status === 'published' ? new Date() : undefined,
             };
 
             const artical = await ArticalService.createArtical(articalData);
 
-            return success(artical, 201, "Article created successfully");
+            return success(artical, 201, status === 'pending'
+                ? "Article submitted for editor approval"
+                : "Article created successfully");
 
         } catch (err: any) {
             console.error('Create article error:', err);
@@ -131,10 +161,13 @@ export class ArticalController {
     }
 
 
-    // Get all articals
+    // Get all articals (with optional ?status= and ?authorId= filters)
     static async getAllArticals(req: Request) {
         try {
-            const articals = await ArticalService.getAllArticals();
+            const url = new URL(req.url);
+            const status = url.searchParams.get('status') || undefined;
+            const authorId = url.searchParams.get('authorId') || undefined;
+            const articals = await ArticalService.getAllArticals({ status, authorId });
             return success(articals, 200, "Articles fetched successfully");
         } catch (err: any) {
             return error(err.message || "Failed to fetch articles", 500);
@@ -261,20 +294,89 @@ export class ArticalController {
     }
 
 
-    // Search articals
+    // Search articals by title/keyword and/or category
     static async searchArticals(req: Request) {
         try {
             const url = new URL(req.url);
-            const query = url.searchParams.get('q');
-            
-            if (!query) {
-                return error("Search query is required", 400);
+            const query = url.searchParams.get('q') || '';
+            const category = url.searchParams.get('category') || '';
+            const region = url.searchParams.get('region') || '';
+
+            if (!query.trim() && !category && !region) {
+                return error("Search query or category filter is required", 400);
             }
 
-            const articals = await ArticalService.searchArticals(query);
+            const articals = await ArticalService.searchArticals(query, category, region);
             return success(articals, 200, "Search results fetched successfully");
         } catch (err: any) {
             return error(err.message || "Failed to search articles", 500);
+        }
+    }
+
+    // Published & Archived News Archive
+    static async getArchiveArticles(req: Request) {
+        try {
+            const url = new URL(req.url);
+            const year = url.searchParams.get('year') || undefined;
+            const month = url.searchParams.get('month') || undefined;
+            const category = url.searchParams.get('category') || undefined;
+            const q = url.searchParams.get('q') || undefined;
+            const status = url.searchParams.get('status') || undefined;
+            const page = parseInt(url.searchParams.get('page') || '1', 10);
+            const limit = parseInt(url.searchParams.get('limit') || '12', 10);
+
+            const result = await ArticalService.getArchiveArticles({
+                year,
+                month,
+                category,
+                q,
+                status,
+                page,
+                limit,
+            });
+            return success(result, 200, "Archive articles fetched successfully");
+        } catch (err: any) {
+            return error(err.message || "Failed to fetch archive articles", 500);
+        }
+    }
+
+    // Admin / Editor Content Approval & Status Management
+    static async updateArticalStatus(req: Request, { params }: { params: Promise<{ id: string }> }) {
+        const authenticated = authMiddleware(req);
+        if (!authenticated) {
+            return error("Unauthorized request", 401);
+        }
+        if (!hasRole(authenticated, ['admin', 'editor'])) {
+            return error("Only editors and admins can approve, reject, or archive articles", 403);
+        }
+
+        try {
+            const { id } = await params;
+            const body = await req.json();
+            const { status, rejectionReason } = body;
+
+            if (!['draft', 'pending', 'published', 'rejected', 'archived'].includes(status)) {
+                return error("Invalid article status", 400);
+            }
+
+            const updateData: any = { status };
+            if (status === 'published') {
+                updateData.publishedAt = new Date();
+                updateData.approvedBy = authenticated.id;
+                updateData.approvedAt = new Date();
+                updateData.rejectionReason = '';
+            } else if (status === 'rejected') {
+                updateData.rejectionReason = rejectionReason || 'Needs editorial revision';
+            }
+
+            const updated = await ArticalService.updateArtical(id, updateData);
+            if (!updated) {
+                return error("Article not found", 404);
+            }
+
+            return success(updated, 200, `Article marked as ${status}`);
+        } catch (err: any) {
+            return error(err.message || "Failed to update article status", 500);
         }
     }
 
@@ -305,6 +407,8 @@ export class ArticalController {
             const isBreaking = formData.get('isBreaking');
             const region = formData.get('region') as string;
             const heroImage = formData.get('heroImage') as File;
+            const videoFile = formData.get('videoFile') as File | null;
+            const videoUrlInput = formData.get('videoUrl') as string | null;
 
             // Update fields if provided
             if (title) updateData.title = title;
@@ -314,11 +418,29 @@ export class ArticalController {
             if (categoryId) updateData.categoryId = categoryId;
             if (tags) updateData.tags = JSON.parse(tags);
             if (readTimeMinutes) updateData.readTimeMinutes = parseInt(readTimeMinutes);
-            if (status) updateData.status = status;
+            if (status) {
+                const canPublishDirectly = hasRole(authenticated, ['admin', 'editor']);
+                updateData.status = !canPublishDirectly && status === 'published' ? 'pending' : status;
+            }
             if (isFeatured !== null) updateData.isFeatured = isFeatured === 'true';
             if (isEditorPick !== null) updateData.isEditorPick = isEditorPick === 'true';
             if (isBreaking !== null) updateData.isBreaking = isBreaking === 'true';
             if (region) updateData.region = region;
+            if (videoUrlInput !== null) updateData.videoUrl = videoUrlInput;
+
+            if (videoFile && videoFile.size > 0) {
+                const allowedVideoTypes = ['video/mp4', 'video/webm', 'video/quicktime'];
+                if (!allowedVideoTypes.includes(videoFile.type)) {
+                    return error("Invalid video format. Supported: MP4, WEBM, MOV", 400);
+                }
+                const videoBuffer = Buffer.from(await videoFile.arrayBuffer());
+                const videoDir = join(process.cwd(), 'public', 'uploads', 'videos');
+                await mkdir(videoDir, { recursive: true });
+                const videoExt = videoFile.name.split('.').pop() || 'mp4';
+                const videoFilename = `article-video-${Date.now()}.${videoExt}`;
+                await writeFile(join(videoDir, videoFilename), videoBuffer);
+                updateData.videoUrl = `/uploads/videos/${videoFilename}`;
+            }
 
             // Handle image upload if new image provided
             if (heroImage && heroImage.size > 0) {

@@ -64,36 +64,36 @@ export default function DashboardStats({ stats, isLoading }: { stats?: any, isLo
 
   const data = [
     {
-      title: 'Total Articles',
+      title: 'Published Articles',
       value: stats?.totalArticles || 0,
-      trend: `+${stats?.totalArticles > 0 ? 1 : 0}`, // Mock trend logic for now
+      trend: `${stats?.archivedArticles || 0} archived`,
       trendUp: true,
       icon: 'heroicons:document-text-20-solid',
       gradient: 'bg-blue-500',
     },
     {
-      title: 'Drafts',
-      value: (stats?.totalDrafts || 0) + (stats?.totalVideoDrafts || 0),
-      trend: stats?.totalDrafts + stats?.totalVideoDrafts > 0 ? '+2' : '0',
+      title: 'Pending Approval',
+      value: stats?.pendingArticles || 0,
+      trend: `${stats?.totalDrafts || 0} drafts`,
       trendUp: true,
-      icon: 'heroicons:document-20-solid',
-      gradient: 'bg-teal-500', 
+      icon: 'heroicons:clock-20-solid',
+      gradient: 'bg-teal-500',
     },
     {
-      title: 'Uploads',
-      value: (stats?.totalViews || 0).toLocaleString(), // Keeping totalViews as the value for the renamed card
-      trend: '+8.2%',
+      title: 'Total Views',
+      value: (stats?.totalViews || 0).toLocaleString(),
+      trend: `${stats?.totalComments || 0} comments`,
       trendUp: true,
-      icon: 'heroicons:arrow-up-tray-20-solid',
-      gradient: 'bg-orange-400', 
+      icon: 'heroicons:eye-20-solid',
+      gradient: 'bg-orange-400',
     },
     {
-      title: 'Total Users',
+      title: 'Team & Readers',
       value: stats?.totalUsers || 0,
-      trend: '+136',
+      trend: `${stats?.activeCategories || 0} categories`,
       trendUp: true,
       icon: 'heroicons:users-20-solid',
-      gradient: 'bg-yellow-400', 
+      gradient: 'bg-yellow-500',
     },
   ];
 

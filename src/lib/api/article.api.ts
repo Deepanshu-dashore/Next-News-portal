@@ -30,14 +30,17 @@ export interface Article {
   summary: string;
   content: string;
   heroImageUrl: string;
+  videoUrl?: string;
   categoryId: ArticleCategory;
   authorId: ArticleAuthor;
   tags: string[];
-  status: 'draft' | 'published';
+  status: 'draft' | 'pending' | 'published' | 'rejected' | 'archived';
+  rejectionReason?: string;
   isFeatured?: boolean;
   isEditorPick?: boolean;
   isBreaking?: boolean;
   viewCount: string[];
+  likes?: string[];
   readTimeMinutes?: number;
   publishedAt?: string;
   createdAt: string;
@@ -97,11 +100,46 @@ export const getArticlesByCategory = async (categoryId: string): Promise<Article
   });
 };
 
-// Search articles
-export const searchArticles = async (query: string): Promise<any[]> => {
+// Search articles by title/keyword and/or category
+export const searchArticles = async (query: string = '', category: string = '', region: string = ''): Promise<any[]> => {
   return asyncHandler(async () => {
-    const response = await apiClient.get(`/article/search?q=${encodeURIComponent(query)}`);
+    const params = new URLSearchParams();
+    if (query.trim()) params.set('q', query.trim());
+    if (category && category !== 'all') params.set('category', category);
+    if (region && region !== 'all') params.set('region', region);
+    const response = await apiClient.get(`/article/search?${params.toString()}`);
     return transformArticles(response.data.data);
+  });
+};
+
+// Get published & archived news archive
+export const getArchiveArticles = async (options: {
+  year?: string;
+  month?: string;
+  category?: string;
+  q?: string;
+  status?: string;
+  page?: number;
+  limit?: number;
+} = {}) => {
+  return asyncHandler(async () => {
+    const params = new URLSearchParams();
+    if (options.year && options.year !== 'all') params.set('year', options.year);
+    if (options.month && options.month !== 'all') params.set('month', options.month);
+    if (options.category && options.category !== 'all') params.set('category', options.category);
+    if (options.q?.trim()) params.set('q', options.q.trim());
+    if (options.status && options.status !== 'all') params.set('status', options.status);
+    if (options.page) params.set('page', String(options.page));
+    if (options.limit) params.set('limit', String(options.limit));
+    const response = await apiClient.get(`/article/archive?${params.toString()}`);
+    const payload = response.data.data;
+    return {
+      articles: transformArticles(payload.articles || []),
+      total: payload.total || 0,
+      page: payload.page || 1,
+      totalPages: payload.totalPages || 1,
+      years: payload.years || [],
+    };
   });
 };
 

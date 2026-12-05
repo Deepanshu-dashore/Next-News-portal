@@ -15,7 +15,7 @@ interface User {
   id: string;
   email: string;
   name: string;
-  role: 'admin' | 'author' | 'editor';
+  role: 'admin' | 'author' | 'editor' | 'reader';
   avatarUrl?: string;
   bio?: string;
 }
@@ -73,8 +73,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUserData(userData);
       setUser(userData);
       
-      // Redirect to dashboard
-      router.push('/dashboard');
+      // Redirect staff to dashboard and readers to home
+      if (userData.role === 'reader') {
+        router.push('/');
+      } else {
+        router.push('/dashboard');
+      }
     } catch (error: any) {
       console.error('AuthContext - Login error:', error);
       const errorMessage = error.response?.data?.message || error.message || 'Login failed';

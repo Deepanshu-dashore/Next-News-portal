@@ -1,8 +1,8 @@
-# NewsWeb Architecture
+# Khandwa Khandwa News Portal Architecture
 
 ## 🏗️ System Architecture Overview
 
-NewsWeb is a modern, full-stack news portal application built with Next.js 15, React 19, and MongoDB. The architecture follows a monorepo structure with frontend and backend integrated seamlessly.
+Khandwa Khandwa News Portal is a modern, full-stack Khandwa News Portal application built with Next.js 15, React 19, and MongoDB. The architecture follows a monorepo structure with frontend and backend integrated seamlessly.
 
 ### Architecture Diagram
 
@@ -51,7 +51,7 @@ NewsWeb is a modern, full-stack news portal application built with Next.js 15, R
 
 ### Root Level Files
 ```
-news-portal/
+khandwa-news-portal/
 ├── .env                    # Environment variables
 ├── .gitignore             # Git ignore rules
 ├── package.json           # Dependencies & scripts
@@ -416,7 +416,7 @@ Admin
 ### Base URL
 ```
 Development: http://localhost:3000/api
-Production: https://newsweb.com/api
+Production: https://Khandwa Khandwa News Portal.com/api
 ```
 
 ### Articles Endpoints
@@ -609,4 +609,4 @@ NEXT_PUBLIC_API_URL=http://localhost:3000
 
 ---
 
-This architecture provides a scalable, maintainable foundation for a professional news portal with clear separation of concerns and modular component design.
+This architecture provides a scalable, maintainable foundation for a professional Khandwa News Portal with clear separation of concerns and modular component design.

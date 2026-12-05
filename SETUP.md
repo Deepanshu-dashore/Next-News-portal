@@ -1,4 +1,4 @@
-# NewsWeb - Setup & Installation Guide
+# Khandwa Khandwa News Portal - Setup & Installation Guide
 
 ## 📋 Prerequisites
 
@@ -24,8 +24,8 @@ git --version
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/news-portal.git
-cd news-portal
+git clone https://github.com/yourusername/khandwa-news-portal.git
+cd khandwa-news-portal
 ```
 
 ### 2. Install Dependencies
@@ -46,7 +46,7 @@ Create a `.env.local` file in the root directory:
 
 ```bash
 # MongoDB Connection
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/news-portal?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/khandwa-news-portal?retryWrites=true&w=majority
 
 # JWT Configuration
 JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
@@ -88,7 +88,7 @@ API_URL=http://localhost:3000
    ```
 3. Use connection string:
    ```
-   MONGODB_URI=mongodb://localhost:27017/news-portal
+   MONGODB_URI=mongodb://localhost:27017/khandwa-news-portal
    ```
 
 ### 5. Run Development Server
@@ -143,7 +143,7 @@ Sample categories to create:
 
 1. Open MongoDB Compass
 2. Connect to your database
-3. Navigate to `news-portal` → `users`
+3. Navigate to `khandwa-news-portal` → `users`
 4. Insert document:
 
 ```json
@@ -178,7 +178,7 @@ Role: admin
 Ensure this structure exists:
 
 ```
-news-portal/
+khandwa-news-portal/
 ├── public/
 │   ├── uploads/
 │   │   └── articles/       # Article images
@@ -307,8 +307,8 @@ CMD ["pnpm", "start"]
 ```
 
 ```bash
-docker build -t news-portal .
-docker run -p 3000:3000 news-portal
+docker build -t khandwa-news-portal .
+docker run -p 3000:3000 khandwa-news-portal
 ```
 
 #### AWS / DigitalOcean / Heroku
@@ -449,7 +449,7 @@ Before production deployment:
 
 ## 📞 Getting Help
 
-- Check existing [GitHub Issues](https://github.com/yourusername/news-portal/issues)
+- Check existing [GitHub Issues](https://github.com/yourusername/khandwa-news-portal/issues)
 - Review [Discord Community](https://discord.gg/...) 
 - Create new issue with detailed error message
 - Include environment info (OS, Node version, etc.)

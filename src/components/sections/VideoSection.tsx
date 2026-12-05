@@ -52,11 +52,12 @@ export function VideoSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {videos.map((video) => {
+            const isLocalVideo = video.videoUrl?.startsWith('/uploads/');
             const thumbnailUrl = video.videoUrl.includes('youtube.com/embed/') 
               ? `https://img.youtube.com/vi/${video.videoUrl.split('embed/')[1]}/maxresdefault.jpg`
               : video.videoUrl.includes('youtu.be/')
               ? `https://img.youtube.com/vi/${video.videoUrl.split('youtu.be/')[1]}/maxresdefault.jpg`
-              : '/placeholder-video.jpg';
+              : 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=1200&q=80&auto=format&fit=crop';
             
             const formatDuration = (seconds?: number) => {
               if (!seconds) return '0:00';

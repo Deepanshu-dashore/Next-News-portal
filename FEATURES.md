@@ -1,4 +1,4 @@
-# NewsWeb - Features Guide
+# Khandwa Khandwa News Portal - Features Guide
 
 ## 🎯 Core Features
 

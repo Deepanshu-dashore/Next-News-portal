@@ -1,4 +1,4 @@
-# DB & API Info (News Portal)
+# DB & API Info (Khandwa News Portal)
 
 This project uses **MongoDB** (via **Mongoose**) for persistence (see backend/db/connect.ts).
 

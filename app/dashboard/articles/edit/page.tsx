@@ -46,15 +46,18 @@ export default function EditArticlePage() {
     content: article.content,
     category: typeof article.categoryId === 'object' ? article.categoryId._id : article.categoryId,
     author: typeof article.authorId === 'object' ? article.authorId?.name : '',
-    featuredImage: article.featuredImage || '',
-    featuredImagePreview: article.featuredImage || '',
+    featuredImage: article.featuredImage || article.heroImageUrl || '',
+    featuredImagePreview: article.featuredImage || article.heroImageUrl || '',
+    videoUrl: article.videoUrl || '',
     tags: article.tags || [],
     description: (article as any).summary || '',  // Map summary to description
     status: article.status,
     publishDate: article.publishedAt ? new Date(article.publishedAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
-    region: (article as any).region || 'India',
+    region: (article as any).region || 'Khandwa',
     customRegion: '',
+    isFeatured: (article as any).isFeatured || false,
     isBreaking: (article as any).isBreaking || false,
+    isEditorPick: (article as any).isEditorPick || false,
   };
 
   return (
